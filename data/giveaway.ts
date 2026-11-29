@@ -30,6 +30,14 @@ export const giveaway = {
     subtitle:
       "Zaprati @petkovicsolutions i ispod giveaway posta pomeni 2 osobe koje takođe moraju da zaprate @petkovicsolutions. Prijave do nedelje 29.11.2026. u 23:59, izvlačenje u ponedeljak 30.11.2026.",
   },
+  countdown: {
+    // Kraj prijava: nedelja 29.11.2026. u 23:59 po srpskom vremenu.
+    // Srbija je u novembru na zimskom racunanju vremena (UTC+1).
+    deadline: "2026-11-29T23:59:00+01:00",
+    label: "Do kraja prijava",
+    units: { hours: "sati", minutes: "min", seconds: "sek" },
+    closed: "Prijave su zatvorene. Izvlačenje je u ponedeljak 30.11.",
+  },
   steps: {
     eyebrow: "Ukratko",
     items: [

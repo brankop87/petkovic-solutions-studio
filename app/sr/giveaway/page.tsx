@@ -11,6 +11,7 @@ import {
   type GiveawayBlock,
 } from "@/data/giveaway";
 import Reveal from "@/components/motion/Reveal";
+import Countdown from "@/components/giveaway/Countdown";
 
 // Strana postoji samo na srpskom, pa NE koristi metaFor(): on bi dodao
 // hreflang ka /giveaway, a engleske verzije nema (vodio bi u 404).
@@ -100,6 +101,7 @@ export default function GiveawayPage() {
             <p className="mt-8 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg">
               {withInstagramLink(hero.subtitle)}
             </p>
+            <Countdown {...giveaway.countdown} />
           </div>
         </div>
       </section>
