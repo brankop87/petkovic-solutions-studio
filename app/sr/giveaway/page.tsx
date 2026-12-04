@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ReactNode } from "react";
 import { localePath } from "@/data/i18n";
-import { siteContent } from "@/data/site";
+import { previewContactPath } from "@/data/site";
 import {
   giveaway,
   giveawayPostUrl,
   instagramHandle,
   instagramUrl,
+  winnerHandle,
+  winnerUrl,
   type GiveawayBlock,
 } from "@/data/giveaway";
 import Reveal from "@/components/motion/Reveal";
-import Countdown from "@/components/giveaway/Countdown";
 
 // Strana postoji samo na srpskom, pa NE koristi metaFor(): on bi dodao
 // hreflang ka /giveaway, a engleske verzije nema (vodio bi u 404).
@@ -37,6 +38,7 @@ const linkTokens: { text: string; href: string }[] = [
   { text: instagramHandle, href: instagramUrl },
   { text: `instagram.com/${instagramHandle.slice(1)}`, href: instagramUrl },
   { text: "giveaway posta", href: giveawayPostUrl },
+  { text: winnerHandle, href: winnerUrl },
 ];
 
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -81,8 +83,7 @@ function RuleBlock({ block }: { block: GiveawayBlock }) {
 }
 
 export default function GiveawayPage() {
-  const { hero, steps, rules, cta } = giveaway;
-  const site = siteContent.sr;
+  const { hero, rules, cta } = giveaway;
 
   return (
     <>
@@ -101,35 +102,7 @@ export default function GiveawayPage() {
             <p className="mt-8 max-w-2xl text-base leading-8 text-[var(--muted)] sm:text-lg">
               {withInstagramLink(hero.subtitle)}
             </p>
-            <Countdown {...giveaway.countdown} />
           </div>
-        </div>
-      </section>
-
-      <section className="px-6 pb-16 sm:px-8 lg:px-10 lg:pb-20">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="text-xs uppercase tracking-[0.28em] text-[var(--muted)]">
-            {steps.eyebrow}
-          </h2>
-
-          <ol className="mt-6 grid gap-6 md:grid-cols-3">
-            {steps.items.map((step, index) => (
-              <li key={step}>
-                <Reveal
-                  direction="up"
-                  delay={index * 0.08}
-                  className="h-full rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-7"
-                >
-                  <div className="text-xs uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                    0{index + 1}
-                  </div>
-                  <h3 className="mt-5 text-2xl leading-snug text-[var(--text)]">
-                    {withInstagramLink(step)}
-                  </h3>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -176,13 +149,13 @@ export default function GiveawayPage() {
               href={localePath("/projekti", "sr")}
               className="inline-flex rounded-full border border-[var(--line)] bg-white/[0.04] px-7 py-3 text-sm text-white transition hover:border-[var(--accent)] hover:bg-[rgba(24,160,106,0.12)] hover:text-[var(--accent-strong)]"
             >
-              {site.hero.secondaryCta}
+              {cta.workLabel}
             </Link>
             <Link
-              href={`${localePath("/kontakt", "sr")}?tema=ponuda`}
+              href={localePath(previewContactPath, "sr")}
               className="inline-flex rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-[#06110d] transition hover:bg-[var(--accent-hover)]"
             >
-              {cta.quoteLabel}
+              {cta.previewLabel}
             </Link>
           </div>
         </Reveal>

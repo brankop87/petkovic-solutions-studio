@@ -1,99 +1,74 @@
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
-import { siteContent } from "@/data/site";
+import { previewContactPath, siteContent } from "@/data/site";
 import Reveal from "@/components/motion/Reveal";
 
+// Smaragdno svetlo i pruge desno; tamni sloj sleva cuva citljivost naslova.
+const beams: React.CSSProperties[] = [
+  { top: -120, right: -200, width: 900, height: 900, borderRadius: "50%", background: "radial-gradient(circle, rgba(16,185,129,0.38) 0%, rgba(16,185,129,0.10) 40%, rgba(16,185,129,0) 70%)" },
+  { top: 60, right: -520, width: 1700, height: 230, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(16,185,129,0) 0%, rgba(16,185,129,0.62) 58%, rgba(16,185,129,0) 100%)", filter: "blur(55px)" },
+  { top: 250, right: -560, width: 1700, height: 120, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(52,211,153,0) 0%, rgba(52,211,153,0.5) 60%, rgba(52,211,153,0) 100%)", filter: "blur(34px)" },
+  { top: 420, right: -600, width: 1700, height: 170, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(13,148,104,0) 0%, rgba(13,148,104,0.5) 60%, rgba(13,148,104,0) 100%)", filter: "blur(50px)" },
+  { top: 330, right: -340, width: 1250, height: 2, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(167,243,208,0) 0%, rgba(167,243,208,0.95) 68%, rgba(167,243,208,0) 100%)" },
+  { top: 470, right: -380, width: 1150, height: 1, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(110,231,183,0) 0%, rgba(110,231,183,0.85) 68%, rgba(110,231,183,0) 100%)" },
+  { top: 560, right: -300, width: 1000, height: 1, transform: "rotate(-24deg)", background: "linear-gradient(90deg, rgba(167,243,208,0) 0%, rgba(167,243,208,0.55) 68%, rgba(167,243,208,0) 100%)" },
+  { inset: 0, background: "linear-gradient(90deg, rgba(4,33,26,0.92) 0%, rgba(4,33,26,0.55) 38%, rgba(4,33,26,0) 62%)" },
+];
+
+export function CheckIcon() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12l5 5L19 7" />
+    </svg>
+  );
+}
+
 export default function Hero({ locale }: { locale: Locale }) {
-  const { hero, proof } = siteContent[locale];
-  const { card } = hero;
+  const { hero } = siteContent[locale];
 
   return (
-    <section className="px-6 pb-24 pt-32 sm:px-8 lg:px-10 lg:pb-32 lg:pt-40">
-      <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
-        <Reveal direction="up" className="max-w-3xl">
-          <div className="inline-flex rounded-full border border-[var(--line)] bg-white/[0.03] px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-[var(--muted)]">
-            {hero.eyebrow}
-          </div>
-
-          <h1
-            className="mt-8 max-w-5xl text-5xl leading-[0.9] tracking-[-0.055em] sm:text-6xl lg:text-[5.7rem]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {hero.title}
-          </h1>
-
-          <p className="mt-9 max-w-xl text-lg leading-8 text-[var(--muted)] sm:text-[1.15rem]">
-            {hero.subtitle}
-          </p>
-
-          <div className="mt-12 flex flex-wrap gap-4">
-            <Link
-              href={localePath("/kontakt", locale)}
-              className="rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-[#06110d] transition hover:bg-[var(--accent-hover)]"
-            >
-              {hero.primaryCta}
-            </Link>
-
-            <a
-              href="#work"
-              className="rounded-full border border-[var(--line)] bg-white/[0.02] px-7 py-3 text-sm text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent-strong)]"
-            >
-              {hero.secondaryCta}
-            </a>
-          </div>
-
-          <div className="mt-12 grid gap-3 sm:max-w-xl">
-            {proof.slice(0, 2).map((item) => (
-              <div
-                key={item}
-                className="flex items-start gap-3 text-sm leading-7 text-[var(--muted-strong)]"
-              >
-                <span className="mt-2 h-2 w-2 rounded-full bg-[var(--accent)]" />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal direction="right" delay={0.1} className="grid gap-6 lg:pt-4">
-          <div className="rounded-[34px] border border-[var(--line)] bg-[var(--surface)] p-8 shadow-[var(--shadow)] backdrop-blur">
-            <div className="text-xs uppercase tracking-[0.24em] text-[var(--muted)]">
-              {card.label}
-            </div>
-
-            <div
-              className="mt-5 text-3xl leading-tight sm:text-[2.15rem]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {card.title}
-            </div>
-
-            <p className="mt-5 max-w-xl text-sm leading-8 text-[var(--muted)]">
-              {card.body}
-            </p>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface-soft)] p-5">
-                <div className="text-xs uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                  {card.reviewedLabel}
-                </div>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted-strong)]">
-                  {card.reviewedBody}
-                </p>
-              </div>
-
-              <div className="rounded-[24px] border border-[var(--line)] bg-[linear-gradient(135deg,rgba(24,160,106,0.12),rgba(233,199,157,0.05),rgba(255,255,255,0.01))] p-5">
-                <div className="text-xs uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                  {card.bestFitLabel}
-                </div>
-                <p className="mt-3 text-sm leading-7 text-[var(--muted-strong)]">
-                  {card.bestFitBody}
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+    <section className="relative isolate overflow-hidden bg-[#04211a] px-6 pb-28 pt-40 sm:px-8 lg:px-10 lg:pb-32 lg:pt-52">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        {beams.map((style, index) => (
+          <div key={index} className="absolute" style={style} />
+        ))}
       </div>
+
+      <Reveal direction="up" className="mx-auto max-w-[1200px]">
+        <h1 className="max-w-[920px] text-[clamp(2.75rem,6.4vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
+          {hero.titleTop}
+          <br />
+          <span className="text-[#6ee7b7]">{hero.titleAccent}</span>
+        </h1>
+
+        <p className="mt-8 max-w-[620px] text-lg leading-8 text-[#bfd9ce] sm:text-xl sm:leading-9">
+          {hero.subtitle}
+        </p>
+
+        <div className="mt-10 flex flex-wrap gap-3.5">
+          <Link
+            href={localePath(previewContactPath, locale)}
+            className="rounded-lg bg-white px-7 py-4 text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
+          >
+            {hero.primaryCta}
+          </Link>
+          <a
+            href="#work"
+            className="rounded-lg border border-[rgba(110,231,183,0.35)] bg-[rgba(4,40,31,0.6)] px-[26px] py-[15px] text-base font-bold text-white transition hover:border-[#6ee7b7]"
+          >
+            {hero.secondaryCta}
+          </a>
+        </div>
+
+        <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold text-[#93b8aa]">
+          {hero.checks.map((check) => (
+            <li key={check} className="inline-flex items-center gap-2">
+              <CheckIcon />
+              {check}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

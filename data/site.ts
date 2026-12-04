@@ -11,31 +11,27 @@ export const contact = { email: "info@petkovicsolutions.com" };
 const rawBookingUrl = process.env.BOOKING_URL ?? "";
 export const bookingUrl = rawBookingUrl.startsWith("https://") ? rawBookingUrl : "";
 
+// Kontakt strana u verziji za besplatan preview (dugmad na pocetnoj i u meniju).
+export const previewContactPath = "/kontakt?tema=preview";
+
 type SiteContent = {
   hero: {
-    eyebrow: string;
-    title: string;
+    titleTop: string;
+    titleAccent: string;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
-    card: {
-      label: string;
-      title: string;
-      body: string;
-      reviewedLabel: string;
-      reviewedBody: string;
-      bestFitLabel: string;
-      bestFitBody: string;
-    };
+    checks: string[];
   };
-  proof: string[];
   services: { eyebrow: string; title: string; description: string };
-  process: {
+  howItWorks: {
     eyebrow: string;
-    title: string;
-    description: string;
-    stepWord: string;
-    steps: { title: string; description: string }[];
+    titleTop: string;
+    titleBottom: string;
+    aside: string;
+    steps: { title: string; body: string }[];
+    promise: string;
+    cta: string;
   };
   cta: {
     eyebrow: string;
@@ -49,130 +45,96 @@ type SiteContent = {
 export const siteContent: Record<Locale, SiteContent> = {
   en: {
     hero: {
-      eyebrow: "Boutique web studio for service businesses",
-      title: "Websites and landing pages built to win more qualified inquiries.",
+      titleTop: "See your new website",
+      titleAccent: "before you pay a dollar.",
       subtitle:
-        "We help service businesses look sharper online, earn trust faster, and turn more visitors into real leads.",
-      primaryCta: "Get a free website audit",
-      secondaryCta: "See live work",
-      card: {
-        label: "What the audit covers",
-        title: "Clear fixes before you commit to a full rebuild.",
-        body: "The first pass is not about style alone. It is about finding the credibility gaps, weak sections, and missed conversion points that hold the site back.",
-        reviewedLabel: "What gets reviewed",
-        reviewedBody:
-          "Positioning, trust signals, CTA flow, offer clarity, mobile structure, and overall first impression.",
-        bestFitLabel: "Best fit",
-        bestFitBody:
-          "Service businesses that already have traffic, referrals, or outreach, but need a stronger online presentation.",
-      },
+        "Websites for barbershops, salons, cleaning and auto shops. We build a free preview for your business first. You only pay if you love it.",
+      primaryCta: "Get my free preview",
+      secondaryCta: "See examples",
+      checks: ["No upfront payment", "Fixed price, agreed first", "You own the site"],
     },
-    proof: [
-      "Live work in beauty and local services",
-      "Clear positioning, copy direction and conversion structure",
-      "Optional AI add-ons for lead capture and FAQ handling",
-    ],
     services: {
       eyebrow: "What we offer",
       title: "A focused offer that is easy to understand and easy to buy.",
       description:
         "We keep the offer narrow on purpose: strong websites, high-intent landing pages, and lightweight AI tools that support the sales flow instead of distracting from it.",
     },
-    process: {
-      eyebrow: "How we work",
-      title: "A small, hands-on process built for speed and clarity.",
-      description:
-        "Clients do not need a complicated agency experience. They need a clear plan, good execution, and someone who follows through.",
-      stepWord: "Step",
+    howItWorks: {
+      eyebrow: "How it works",
+      titleTop: "Three steps.",
+      titleBottom: "You decide at the end.",
+      aside: "Most agencies ask for money before you see anything. We do it the other way around.",
       steps: [
         {
-          title: "Audit and positioning",
-          description:
-            "We start with the offer, the audience, and the gaps in your current presentation before touching visuals.",
+          title: "Tell us about your shop",
+          body: "Your business name, your services and a few photos. It takes about two minutes.",
         },
         {
-          title: "Structure and build",
-          description:
-            "We shape the page around trust, clarity, and action so the site does more than just look modern.",
+          title: "Get your free preview",
+          body: "We build a real page with your name on it, not a sketch, and send you the link.",
         },
         {
-          title: "Launch and refine",
-          description:
-            "After launch, the site stays easy to update and ready for outreach, ads, or future additions.",
+          title: "Approve and launch",
+          body: "Love it? We connect your domain and go live. Don't? You owe nothing.",
         },
       ],
+      promise: "Nothing to pay until you approve the preview.",
+      cta: "Get my free preview",
     },
     cta: {
-      eyebrow: "Start with clarity",
-      title: "Get a direct website audit before you commit to a full build.",
+      eyebrow: "Ready when you are",
+      title: "See your new website before you decide anything.",
       description:
-        "We review your current site or outreach page, point out the biggest credibility and conversion issues, and recommend the fastest path to a stronger version.",
-      primaryCta: "Request your audit",
+        "Tell us about your shop. We build a free preview and send you the link. You only pay if you love it.",
+      primaryCta: "Get my free preview",
       secondaryCta: "Email us",
     },
   },
 
   sr: {
     hero: {
-      eyebrow: "Boutique web studio za uslužne biznise",
-      title: "Sajtovi i landing stranice napravljeni da donesu više ozbiljnih upita.",
+      titleTop: "Pogledaj svoj novi sajt",
+      titleAccent: "pre nego što platiš ijedan dinar.",
       subtitle:
-        "Pomažemo uslužnim biznisima da izgledaju ozbiljnije, brže steknu poverenje i pretvore više posetilaca u prave upite.",
-      primaryCta: "Besplatan pregled sajta",
-      secondaryCta: "Pogledaj radove",
-      card: {
-        label: "Šta pregled obuhvata",
-        title: "Jasne ispravke pre nego što uložiš u kompletnu izradu.",
-        body: "Prvi prolaz nije samo o izgledu. Cilj je da nađemo gde gubiš poverenje, koje sekcije ne rade i gde ti izmiču upiti.",
-        reviewedLabel: "Šta se pregleda",
-        reviewedBody:
-          "Pozicioniranje, signali poverenja, tok poziva na akciju, jasnoća ponude, mobilna struktura i celokupni prvi utisak.",
-        bestFitLabel: "Kome najviše koristi",
-        bestFitBody:
-          "Uslužnim biznisima koji već imaju posetioce, preporuke ili kampanje, ali im treba ubedljiviji nastup na internetu.",
-      },
+        "Sajtovi za berbernice, salone, servise za čišćenje i auto-servise. Prvo ti besplatno napravimo preview za tvoj posao. Plaćaš samo ako ti se dopadne.",
+      primaryCta: "Želim besplatan preview",
+      secondaryCta: "Pogledaj primere",
+      checks: ["Bez plaćanja unapred", "Cena dogovorena unapred", "Sajt je tvoj"],
     },
-    proof: [
-      "Živi radovi u lepoti i lokalnim uslugama",
-      "Jasno pozicioniranje, smer teksta i konverziona struktura",
-      "Opcioni AI dodaci za prikupljanje upita i odgovaranje na česta pitanja",
-    ],
     services: {
       eyebrow: "Šta nudimo",
       title: "Fokusirana ponuda koju je lako razumeti i lako kupiti.",
       description:
         "Namerno držimo ponudu uskom: jaki sajtovi, landing stranice sa jasnom namerom i laki AI alati koji podržavaju prodaju umesto da odvlače pažnju.",
     },
-    process: {
+    howItWorks: {
       eyebrow: "Kako radimo",
-      title: "Mali, praktičan proces napravljen za brzinu i jasnoću.",
-      description:
-        "Klijentima ne treba komplikovano agencijsko iskustvo. Treba im jasan plan, dobra izrada i neko ko dovede posao do kraja.",
-      stepWord: "Korak",
+      titleTop: "Tri koraka.",
+      titleBottom: "Ti odlučuješ na kraju.",
+      aside: "Većina agencija traži novac pre nego što vidiš bilo šta. Mi radimo obrnuto.",
       steps: [
         {
-          title: "Pregled i pozicioniranje",
-          description:
-            "Počinjemo od ponude, publike i propusta u tvom trenutnom nastupu, pre nego što diramo vizuelni deo.",
+          title: "Pošalji podatke o radnji",
+          body: "Ime radnje, usluge i par slika. Treba ti oko dva minuta.",
         },
         {
-          title: "Struktura i izrada",
-          description:
-            "Oblikujemo stranicu oko poverenja, jasnoće i akcije, da sajt radi više od toga da samo izgleda moderno.",
+          title: "Dobiješ besplatan preview",
+          body: "Napravimo pravu stranu sa tvojim imenom, ne skicu, i pošaljemo ti link.",
         },
         {
-          title: "Objava i doterivanje",
-          description:
-            "Posle objave, sajt ostaje lak za izmene i spreman za kampanje, oglase ili buduće dodatke.",
+          title: "Odobriš i ide uživo",
+          body: "Dopada ti se? Povežemo domen i sajt ide uživo. Ne dopada ti se? Ne duguješ ništa.",
         },
       ],
+      promise: "Ne plaćaš ništa dok ne odobriš preview.",
+      cta: "Želim besplatan preview",
     },
     cta: {
-      eyebrow: "Počni od jasnoće",
-      title: "Zatraži direktan pregled sajta pre nego što uložiš u kompletnu izradu.",
+      eyebrow: "Kad god si spreman",
+      title: "Vidi svoj novi sajt pre nego što bilo šta odlučiš.",
       description:
-        "Pregledamo tvoj postojeći sajt ili stranicu, ukažemo na najveće probleme sa poverenjem i konverzijom i preporučimo najbrži put do jače verzije.",
-      primaryCta: "Zatraži pregled",
+        "Pošalji nam podatke o radnji. Napravimo besplatan preview i pošaljemo ti link. Plaćaš samo ako ti se dopadne.",
+      primaryCta: "Želim besplatan preview",
       secondaryCta: "Pošalji mejl",
     },
   },

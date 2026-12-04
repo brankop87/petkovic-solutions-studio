@@ -1,12 +1,17 @@
 // Black Friday giveaway 2026 - postoji samo na srpskom (/sr/giveaway).
 // Nije u navigaciji ni u sitemap-u; do strane se dolazi samo preko linka.
-// Posle izvlacenja (30.11.2026.) stranu treba azurirati ili ukloniti.
+// Zavrseno 30.11.2026. Strana ostaje dok pobedniku ne predamo sajt (pravila jos vaze),
+// pa se uklanja i zamenjuje pricom o tom radu.
 
 export const instagramHandle = "@petkovicsolutions";
 export const instagramUrl = "https://www.instagram.com/petkovicsolutions";
 // Giveaway post (objavljen 26.11.2026.). Link bez ?utm_source i ostalih
 // oznaka za pracenje koje Instagram doda pri kopiranju.
 export const giveawayPostUrl = "https://www.instagram.com/p/DgL6M_liL1g/";
+
+// Pobednik. Pravila (tacka 11) predvidjaju da se korisnicko ime dobitnika objavljuje javno.
+export const winnerHandle = "@palacinkarnica_minicinke";
+export const winnerUrl = "https://www.instagram.com/palacinkarnica_minicinke/";
 
 export type GiveawayBlock =
   | { type: "p"; text: string }
@@ -20,31 +25,15 @@ export type GiveawayRule = {
 
 export const giveaway = {
   meta: {
-    title: "Black Friday giveaway: poklanjamo sajt",
+    title: "Black Friday giveaway: završeno",
     description:
-      "Zaprati @petkovicsolutions i ispod giveaway posta pomeni 2 osobe koje takođe moraju da zaprate nalog. Prijave do 29.11.2026. u 23:59, izvlačenje 30.11.2026.",
+      "Giveaway je završen. Pobednik je @palacinkarnica_minicinke, porodična palačinkarnica iz Smederevske Palanke. Pravila su i dalje dostupna ovde.",
   },
   hero: {
-    eyebrow: "Black Friday 2026",
-    title: "Black Friday giveaway: poklanjamo sajt",
+    eyebrow: "Black Friday 2026 · završeno",
+    title: "Giveaway je završen. Hvala svima!",
     subtitle:
-      "Zaprati @petkovicsolutions i ispod giveaway posta pomeni 2 osobe koje takođe moraju da zaprate @petkovicsolutions. Prijave do nedelje 29.11.2026. u 23:59, izvlačenje u ponedeljak 30.11.2026.",
-  },
-  countdown: {
-    // Kraj prijava: nedelja 29.11.2026. u 23:59 po srpskom vremenu.
-    // Srbija je u novembru na zimskom racunanju vremena (UTC+1).
-    deadline: "2026-11-29T23:59:00+01:00",
-    label: "Do kraja prijava",
-    units: { hours: "sati", minutes: "min", seconds: "sek" },
-    closed: "Prijave su zatvorene. Izvlačenje je u ponedeljak 30.11.",
-  },
-  steps: {
-    eyebrow: "Ukratko",
-    items: [
-      "Zaprati @petkovicsolutions",
-      "Pomeni 2 osobe ispod giveaway posta (i one moraju da zaprate @petkovicsolutions)",
-      "Zadrži sajt ili ga pokloni omiljenoj radnji",
-    ],
+      "Pobednik je @palacinkarnica_minicinke, porodična palačinkarnica iz Smederevske Palanke. Sajt im upravo pravimo. Hvala svima koji su učestvovali i delili post.",
   },
   rules: {
     eyebrow: "Pravila",
@@ -190,7 +179,8 @@ export const giveaway = {
     ] as GiveawayRule[],
   },
   cta: {
-    title: "Ne želiš da čekaš izvlačenje?",
-    quoteLabel: "Zatraži ponudu",
+    title: "Hoćeš i ti ovakav sajt?",
+    workLabel: "Pogledaj radove",
+    previewLabel: "Želim besplatan preview",
   },
 };

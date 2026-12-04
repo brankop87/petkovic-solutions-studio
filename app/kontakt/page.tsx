@@ -20,10 +20,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = (await searchParams) ?? {};
   // ?tema=ponuda (npr. dugme na giveaway strani): ista forma i isti mejl,
   // samo tekst za nekoga ko tek trazi sajt umesto pregleda postojeceg.
-  const isQuote = params.tema === "ponuda";
-  const t = isQuote
-    ? { ...pages[locale].contact, ...pages[locale].contactQuote }
-    : pages[locale].contact;
+  const variant =
+    params.tema === "ponuda"
+      ? pages[locale].contactQuote
+      : params.tema === "preview"
+        ? pages[locale].contactPreview
+        : null;
+  const t = variant ? { ...pages[locale].contact, ...variant } : pages[locale].contact;
 
   return (
     <section className="px-6 pb-20 pt-28 sm:px-8 lg:px-10 lg:pb-24 lg:pt-36">

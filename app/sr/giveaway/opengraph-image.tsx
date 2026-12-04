@@ -3,21 +3,21 @@ import { loadGoogleFont, splitNumbersForOg } from "@/lib/og-font";
 
 // Kartica koja se pojavi kad se link /sr/giveaway podeli (WhatsApp, Instagram,
 // Messenger, Viber...). Zamenjuje opstu englesku OG sliku samo za ovu stranu.
-export const alt = "Black Friday giveaway: Petkovic Solutions poklanja sajt";
+export const alt = "Black Friday giveaway je završen: pobednik je @palacinkarnica_minicinke";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const wordmark = "Petkovic Solutions";
 const badge = "Black Friday giveaway";
-const headline = "Poklanjamo sajt.";
-const sub = "Zaprati @petkovicsolutions i pomeni 2 osobe u komentaru.";
-const deadline = "Prijave do 29.11. u 23:59 · Izvlačenje 30.11.";
+const headline = "Giveaway je završen.";
+const sub = ["Pobednik: @palacinkarnica_minicinke.", "Hvala svima koji su učestvovali!"];
+const deadline = "Izvlačenje održano 30.11.2026.";
 const domain = "petkovicsolutions.com";
 
 export default async function GiveawayOgImage() {
   const [display, body] = await Promise.all([
     loadGoogleFont("Playfair Display", 500, wordmark + headline),
-    loadGoogleFont("Manrope", 500, badge.toUpperCase() + sub + deadline + domain),
+    loadGoogleFont("Manrope", 500, badge.toUpperCase() + sub.join("") + deadline + domain),
   ]);
 
   const fonts = [
@@ -83,7 +83,7 @@ export default async function GiveawayOgImage() {
             style={{
               display: "flex",
               fontFamily: serif,
-              fontSize: 128,
+              fontSize: 100,
               lineHeight: 1,
               letterSpacing: "-0.04em",
               color: "#f4efe6",
@@ -94,15 +94,17 @@ export default async function GiveawayOgImage() {
           <div
             style={{
               display: "flex",
+              flexDirection: "column",
               marginTop: 30,
               fontFamily: sans,
               fontSize: 30,
               lineHeight: 1.45,
               color: "#a7b0a5",
-              maxWidth: 900,
             }}
           >
-            {sub}
+            {sub.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
           </div>
         </div>
 

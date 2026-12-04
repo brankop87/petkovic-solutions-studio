@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
-import { siteContent } from "@/data/site";
+import { previewContactPath, siteContent } from "@/data/site";
 import Reveal from "@/components/motion/Reveal";
 
 export default function CTA({ locale }: { locale: Locale }) {
@@ -28,7 +28,7 @@ export default function CTA({ locale }: { locale: Locale }) {
 
         <div className="mt-10">
           <Link
-            href={localePath("/kontakt", locale)}
+            href={localePath(previewContactPath, locale)}
             className="inline-flex rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-[#06110d] transition hover:bg-[var(--accent-hover)]"
           >
             {cta.primaryCta}

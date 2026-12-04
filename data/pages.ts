@@ -56,6 +56,14 @@ type PagesContent = {
     messagePlaceholder: string;
     submit: string;
   };
+  // ?tema=preview: dugmad "besplatan preview" na pocetnoj, u meniju i u footeru.
+  contactPreview: {
+    title: string;
+    lead: string;
+    helpsBody: string;
+    messagePlaceholder: string;
+    submit: string;
+  };
 };
 
 export const pages: Record<Locale, PagesContent> = {
@@ -130,6 +138,14 @@ export const pages: Record<Locale, PagesContent> = {
       messagePlaceholder: "What does your business do, where are you based, and what should the site include?",
       submit: "Request a quote",
     },
+    contactPreview: {
+      title: "Get your free website preview.",
+      lead: "Tell us about your business. We build a preview with your name on it and send you the link. You only pay if you love it.",
+      helpsBody:
+        "Your business name and city, what you offer, and where we can see photos: your Instagram, Google Maps or current website.",
+      messagePlaceholder: "Business name, city, services, and a link to your Instagram, Google Maps or website.",
+      submit: "Request my free preview",
+    },
   },
 
   sr: {
@@ -202,6 +218,14 @@ export const pages: Record<Locale, PagesContent> = {
         "Čime se baviš i gde se nalaziš, šta sajt najviše treba da ima (usluge, cene, galerija, kontakt) i do kada ti treba.",
       messagePlaceholder: "Čime se baviš, gde se nalaziš i šta želiš da bude na sajtu.",
       submit: "Zatraži ponudu",
+    },
+    contactPreview: {
+      title: "Zatraži besplatan preview sajta.",
+      lead: "Napiši nam par reči o svom poslu. Napravimo preview sa tvojim imenom i pošaljemo ti link. Plaćaš samo ako ti se dopadne.",
+      helpsBody:
+        "Ime radnje i grad, šta nudiš i gde možemo da vidimo slike: tvoj Instagram, Google mapa ili postojeći sajt.",
+      messagePlaceholder: "Ime radnje, grad, usluge i link ka Instagramu, Google mapi ili sajtu.",
+      submit: "Zatraži besplatan preview",
     },
   },
 };

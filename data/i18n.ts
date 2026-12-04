@@ -28,16 +28,16 @@ export const nav: { href: string; en: string; sr: string }[] = [
   { href: "/#work", en: "Work", sr: "Radovi" },
   { href: "/#services", en: "Services", sr: "Usluge" },
   { href: "/#pricing", en: "Pricing", sr: "Cene" },
-  { href: "/#process", en: "Process", sr: "Proces" },
+  { href: "/#how", en: "How it works", sr: "Kako radimo" },
 ];
 
 // Small shared UI strings (chrome). Section content lives in its own data files.
 export const ui: Record<
   Locale,
-  { requestAudit: string; openMenu: string; switchLabel: string; switchAria: string; footerTagline: string }
+  { navCta: string; openMenu: string; switchLabel: string; switchAria: string; footerTagline: string }
 > = {
   en: {
-    requestAudit: "Request audit",
+    navCta: "Get a free preview",
     openMenu: "Open menu",
     switchLabel: "SR",
     switchAria: "Prebaci na srpski",
@@ -45,7 +45,7 @@ export const ui: Record<
       "Websites and landing pages for service businesses that need a more credible online presence.",
   },
   sr: {
-    requestAudit: "Zatraži audit",
+    navCta: "Besplatan preview",
     openMenu: "Otvori meni",
     switchLabel: "EN",
     switchAria: "Switch to English",
