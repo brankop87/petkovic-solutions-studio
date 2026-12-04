@@ -23,7 +23,25 @@ type SiteContent = {
     secondaryCta: string;
     checks: string[];
   };
-  services: { eyebrow: string; title: string; description: string };
+  // Sta svaki sajt ima (sekcija #services na pocetnoj).
+  includes: {
+    eyebrow: string;
+    title: string;
+    aside: string;
+    items: { title: string; body: string }[];
+  };
+  // Sta sajt radi za svaku nisu iz hero-a.
+  trades: {
+    eyebrow: string;
+    title: string;
+    aside: string;
+    items: { name: string; points: string[] }[];
+  };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: { q: string; a: string }[];
+  };
   howItWorks: {
     eyebrow: string;
     titleTop: string;
@@ -53,11 +71,73 @@ export const siteContent: Record<Locale, SiteContent> = {
       secondaryCta: "See examples",
       checks: ["No upfront payment", "Fixed price, agreed first", "You own the site"],
     },
-    services: {
-      eyebrow: "What we offer",
-      title: "A focused offer that is easy to understand and easy to buy.",
-      description:
-        "We keep the offer narrow on purpose: strong websites, high-intent landing pages, and lightweight AI tools that support the sales flow instead of distracting from it.",
+    includes: {
+      eyebrow: "What you get",
+      title: "Everything a local business site needs. Nothing it doesn't.",
+      aside: "Every site we build comes with these, including the free preview.",
+      items: [
+        { title: "Built for phones first", body: "Most customers find you on their phone, so that is where we start." },
+        { title: "Call and directions in one tap", body: "A call button and a map, so nobody has to copy your number." },
+        { title: "A clear way to book or ask", body: "Your booking link, WhatsApp, or a short quote form. Whatever you already use." },
+        { title: "Your services and prices", body: "Listed clearly, so people know what to expect before they call." },
+        { title: "Your reviews, up front", body: "Your real Google reviews, shown where people decide." },
+        { title: "Google-ready basics", body: "Fast pages and the right titles, so Google knows what you do and where." },
+        { title: "Domain and hosting set up", body: "Registered in your name, secure (https), and pointed at your new site." },
+        { title: "Yours to keep", body: "You own the domain and the site. No lock-in." },
+      ],
+    },
+    trades: {
+      eyebrow: "Built for your trade",
+      title: "We know what your customers look for.",
+      aside: "Four kinds of businesses, four different jobs for the website.",
+      items: [
+        {
+          name: "Barbershops",
+          points: ["Book online or call in one tap", "Price list for cuts, fades and shaves", "Your Instagram work as a gallery"],
+        },
+        {
+          name: "Hair & nail salons",
+          points: ["Services with prices and duration", "Booking through the app you already use", "Before and after photos"],
+        },
+        {
+          name: "Cleaning services",
+          points: ["Quote request form", "Areas you cover and what is included", "Reviews from homes and offices"],
+        },
+        {
+          name: "Auto shops",
+          points: ["Services and opening hours at a glance", "Call and get directions in one tap", "Your Google reviews up front"],
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Before you ask.",
+      items: [
+        {
+          q: "Is the preview really free?",
+          a: "Yes. We build a real page for your business and send you the link. If you don't like it, you don't pay anything and owe us nothing.",
+        },
+        {
+          q: "Why build it before I pay?",
+          a: "Because it is the easiest way for you to decide. You see exactly what you are buying, with your name and your services on it.",
+        },
+        {
+          q: "How much does it cost if I say yes?",
+          a: "A one-page site is $700, paid once. Bigger sites start at $1,400. The price is fixed before you approve anything, so there are no surprises.",
+        },
+        {
+          q: "What do you need from me?",
+          a: "Your business name, services and prices, a few photos and how customers should reach you. An Instagram page or a Google listing is a great place for us to start.",
+        },
+        {
+          q: "Who owns the site?",
+          a: "You do. The domain is registered in your name and the site is yours to keep.",
+        },
+        {
+          q: "Can I change things later?",
+          a: "Yes. Updates and hosting are covered by an optional monthly care plan, so you never have to touch code.",
+        },
+      ],
     },
     howItWorks: {
       eyebrow: "How it works",
@@ -101,11 +181,73 @@ export const siteContent: Record<Locale, SiteContent> = {
       secondaryCta: "Pogledaj primere",
       checks: ["Bez plaćanja unapred", "Cena dogovorena unapred", "Sajt je tvoj"],
     },
-    services: {
-      eyebrow: "Šta nudimo",
-      title: "Fokusirana ponuda koju je lako razumeti i lako kupiti.",
-      description:
-        "Namerno držimo ponudu uskom: jaki sajtovi, landing stranice sa jasnom namerom i laki AI alati koji podržavaju prodaju umesto da odvlače pažnju.",
+    includes: {
+      eyebrow: "Šta dobijaš",
+      title: "Sve što sajtu lokalnog biznisa treba. Ništa što mu ne treba.",
+      aside: "Ovo ima svaki sajt koji pravimo, pa i besplatan preview.",
+      items: [
+        { title: "Prvo za telefon", body: "Većina mušterija te traži sa telefona, pa odatle i počinjemo." },
+        { title: "Poziv i put jednim dodirom", body: "Dugme za poziv i mapa, da niko ne mora da prepisuje tvoj broj." },
+        { title: "Jasan način za zakazivanje", body: "Tvoj link za zakazivanje, WhatsApp ili kratka forma za upit. Šta god već koristiš." },
+        { title: "Usluge i cene", body: "Jasno navedene, da ljudi znaju šta ih čeka pre nego što pozovu." },
+        { title: "Recenzije na vidnom mestu", body: "Tvoje prave Google recenzije, tamo gde ljudi odlučuju." },
+        { title: "Spremno za Google", body: "Brze strane i pravi naslovi, da Google zna čime se baviš i gde." },
+        { title: "Domen i hosting podešeni", body: "Na tvoje ime, sigurno (https) i povezano sa novim sajtom." },
+        { title: "Sajt je tvoj", body: "Domen i sajt su tvoji. Nisi vezan za nas." },
+      ],
+    },
+    trades: {
+      eyebrow: "Za tvoju vrstu posla",
+      title: "Znamo šta tvoje mušterije traže.",
+      aside: "Četiri vrste posla, četiri različita zadatka za sajt.",
+      items: [
+        {
+          name: "Berbernice",
+          points: ["Zakazivanje online ili poziv jednim dodirom", "Cenovnik šišanja, fejda i brijanja", "Tvoji radovi sa Instagrama kao galerija"],
+        },
+        {
+          name: "Frizerski i nail saloni",
+          points: ["Usluge sa cenom i trajanjem", "Zakazivanje kroz aplikaciju koju već koristiš", "Slike pre i posle"],
+        },
+        {
+          name: "Servisi za čišćenje",
+          points: ["Forma za upit i procenu", "Delovi grada koje pokrivaš i šta je uključeno", "Recenzije iz stanova i kancelarija"],
+        },
+        {
+          name: "Auto-servisi",
+          points: ["Usluge i radno vreme na prvi pogled", "Poziv i put do servisa jednim dodirom", "Tvoje Google recenzije na vidnom mestu"],
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Pitanja",
+      title: "Pre nego što pitaš.",
+      items: [
+        {
+          q: "Da li je preview stvarno besplatan?",
+          a: "Jeste. Napravimo pravu stranu za tvoj posao i pošaljemo ti link. Ako ti se ne dopadne, ne plaćaš ništa i ništa ne duguješ.",
+        },
+        {
+          q: "Zašto ga pravite pre nego što platim?",
+          a: "Zato što ti je tako najlakše da odlučiš. Vidiš tačno šta kupuješ, sa svojim imenom i svojim uslugama.",
+        },
+        {
+          q: "Koliko košta ako kažem da?",
+          a: "Cenu dogovaramo unapred, pre nego što bilo šta odobriš, pa nema iznenađenja. Polazne cene su iznad.",
+        },
+        {
+          q: "Šta vam treba od mene?",
+          a: "Ime radnje, usluge i cene, par slika i kako mušterije da te kontaktiraju. Instagram profil ili Google stranica su odličan početak.",
+        },
+        {
+          q: "Čiji je sajt?",
+          a: "Tvoj. Domen se registruje na tvoje ime i sajt ostaje tvoj.",
+        },
+        {
+          q: "Mogu li kasnije nešto da menjam?",
+          a: "Možeš. Izmene i hosting pokriva opciono mesečno održavanje, pa nikad ne moraš da diraš kod.",
+        },
+      ],
     },
     howItWorks: {
       eyebrow: "Kako radimo",

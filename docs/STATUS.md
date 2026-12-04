@@ -21,6 +21,8 @@ Sajt je delovao generički, a ponuda (audit) nije bila jasna. Nova poruka: „vi
 - Obrisano: Marko Prevoznik iz portfolija, koncepti (nekretnine, teretana), ceo `public/demos/` (demoi za prospekte su bili javni na glavnom domenu).
 - Giveaway strana prebačena u završenu verziju (pobednik objavljen, pravila ostaju do predaje sajta).
 
+- **2026-12-05 dopuna:** hero dobio kolaž pravih sajtova; radovi u redovima sa činjenicama; nove sekcije „Šta dobijaš“ (Includes), „Za tvoju vrstu posla“ (Trades) i česta pitanja (Faq); stara Services sekcija izbačena. Nove EN cene: $700 / od $1.400 / $49 mesečno. Cene i CTA prebačeni u novi zeleni stil.
+
 **Status: ✅ UŽIVO.**
 
 ## 2026-10-20 — Faza 5: scroll animacije

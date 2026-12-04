@@ -49,7 +49,7 @@ app/
   globals.css            design tokeni (CSS varijable)
 
 components/
-  home/                  Hero, ProjectsPreview, HowItWorks, ServicesPreview, Pricing, CTA
+  home/                  Hero (+ kolaž pravih sajtova), ProjectsPreview, Includes, Trades, HowItWorks, Pricing, Faq, CTA
   work/WorkCards         kartice pravih radova (početna + /projekti)
   layout/                Navbar, Footer, SiteChrome, LanguageSwitcher
   contact/ContactForm    client deo kontakt strane
@@ -58,7 +58,7 @@ components/
   ChatbotWidget.tsx       plutajući chat (desno dole)
 
 data/  (sav tekst je Record<Locale, ...> — EN + SR)
-  site.ts     hero, services intro, howItWorks (3 koraka), cta; previewContactPath; brand/contact/siteUrl
+  site.ts     hero, includes (šta dobijaš), trades (4 niše), howItWorks, faq, cta; previewContactPath; brand/contact/siteUrl
   projects.ts featuredWork: samo pravi, živi radovi (početna + /projekti)
   giveaway.ts tekst giveaway strane (SR)
   services.ts 3 usluge + servicesLabels
@@ -76,7 +76,7 @@ lib/
 
 ## HOMEPAGE STRUCTURE
 `app/page.tsx` čita `getLocale()` i renderuje sa `locale` propom:
-1. Hero (besplatan preview) → 2. ProjectsPreview (Live work) → 3. HowItWorks (3 koraka) → 4. ServicesPreview → 5. Pricing → 6. CTA
+1. Hero (besplatan preview + kolaž Noor/The Cannon) → 2. ProjectsPreview (Live work, redovi) → 3. Includes `#services` (8 stvari koje svaki sajt ima) → 4. Trades (berbernice, saloni, čišćenje, auto-servisi) → 5. HowItWorks `#how` → 6. Pricing `#pricing` → 7. Faq `#faq` → 8. CTA
 
 Sva glavna dugmad vode na `/kontakt?tema=preview` (`previewContactPath`), koji ima svoj naslov i tekst dugmeta.
 
@@ -106,7 +106,7 @@ Slike: `public/images/projects/*.jpg`, snimci živih sajtova 1600×1000; kad se 
 - **Dvojezičan**, EN primaran + SR prekidač. Market-neutral (skinuto tvrdo „US").
 - Ponuda: **besplatan preview** (napravimo stranu sa imenom klijenta, plaća samo ako mu se svidi) → landing → website → AI add-on/retainer.
 - Niše u hero-u: berbernice, saloni, čišćenje, auto-servisi.
-- Cene, dva pojasa (vezana za jezik): Premium EN od $1.200/$3.000/$600 · Lokalni SR od €400/€900/€250. Uvek „od", tačna cena se dogovara pre početka rada.
+- Cene, dva pojasa (vezana za jezik). **EN (SAD, od 2026-12-05):** One-page $700 · Business website od $1.400 · Care plan $49/mes; booking/chatbot/custom po dogovoru. Minimum za SAD je $700 (njegova odluka). **SR:** od €400/€900/€250, održavanje od €30/mes. Cena se uvek dogovara pre nego što klijent odobri preview.
 
 ---
 

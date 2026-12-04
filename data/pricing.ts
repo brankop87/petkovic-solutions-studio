@@ -23,59 +23,59 @@ type PricingContent = {
 export const pricing: Record<Locale, PricingContent> = {
   en: {
     eyebrow: "Pricing",
-    title: "Clear starting points, not surprise invoices.",
+    title: "One fixed price. Paid only if you love it.",
     description:
-      "Every project is quoted after a short audit, so you only pay for what the work actually needs. These are honest starting points so you know the range before we talk.",
-    currencyNote: "Prices in USD. UK clients: roughly the same figure in GBP.",
+      "You see the free preview first. If you want it, you pay one fixed price, agreed before you approve anything. No deposits, no surprise invoices.",
+    currencyNote: "Prices in USD.",
     tiers: [
       {
-        name: "Landing page",
-        price: "from $1,200",
-        tagline: "One focused page built to turn interest into inquiries.",
+        name: "One-page site",
+        price: "$700",
+        note: "One-time payment",
+        tagline: "Everything most local shops need, on one fast page.",
         features: [
-          "Single custom landing page",
-          "Clear CTA and offer structure",
-          "Contact / inquiry form",
-          "Mobile-first build",
-        ],
-      },
-      {
-        name: "Business website",
-        price: "from $3,000",
-        note: "Typical projects land $4k-$6k with scope.",
-        tagline: "A complete, credibility-building site for service businesses.",
-        features: [
-          "5-7 custom pages",
-          "Homepage, services, about, contact",
-          "Conversion-focused structure",
-          "Mobile-first build + basic SEO",
+          "Services and prices, reviews and photos",
+          "Call, map and booking button",
+          "Built for phones, Google-ready basics",
+          "Domain and hosting set up in your name",
         ],
         highlight: true,
         badge: "Most popular",
       },
       {
-        name: "AI add-on",
-        price: "from $600",
-        note: "From $1,000 as a standalone build.",
-        tagline: "A chatbot and lead capture that work while you sleep.",
+        name: "Business website",
+        price: "from $1,400",
+        note: "One-time payment",
+        tagline: "For businesses that need more room and more detail.",
         features: [
-          "FAQ / support chatbot",
-          "Lead capture flow",
-          "Trained on your business",
-          "Add to any website build",
+          "Up to 5 pages",
+          "Separate pages for services, gallery, about and contact",
+          "Quote or booking form",
+          "Everything in the one-page site",
+        ],
+      },
+      {
+        name: "Care plan",
+        price: "$49/mo",
+        note: "Optional, after launch",
+        tagline: "Hosting, small updates and help when you need it.",
+        features: [
+          "Hosting and security updates",
+          "Text and photo changes",
+          "New prices, hours and services",
+          "Help by email",
         ],
       },
     ],
-    footnote:
-      "Final pricing depends on scope. Optional care plan - updates and hosting - from $80/mo.",
-    cta: { label: "Request a quote", href: "/kontakt" },
+    footnote: "Need online booking, a chatbot or something custom? We quote it separately, before any work starts.",
+    cta: { label: "Get my free preview", href: "/kontakt?tema=preview" },
   },
 
   sr: {
     eyebrow: "Cene",
     title: "Jasne polazne cene, bez iznenađenja na računu.",
     description:
-      "Svaki projekat se procenjuje posle kratkog pregleda, pa plaćaš samo ono što posao stvarno zahteva. Ovo su poštene polazne cene da znaš okvir pre razgovora.",
+      "Prvo vidiš besplatan preview. Konačnu cenu dogovaramo pre nego što bilo šta odobriš, a ovo su poštene polazne cene da znaš okvir.",
     currencyNote: "Cene u evrima. Konačna cena zavisi od obima.",
     tiers: [
       {
@@ -118,6 +118,6 @@ export const pricing: Record<Locale, PricingContent> = {
     ],
     footnote:
       "Konačna cena zavisi od obima. Opciono održavanje - izmene i hosting - od €30/mes.",
-    cta: { label: "Zatraži ponudu", href: "/kontakt" },
+    cta: { label: "Želim besplatan preview", href: "/kontakt?tema=preview" },
   },
 };

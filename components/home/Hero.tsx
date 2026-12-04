@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
 import { previewContactPath, siteContent } from "@/data/site";
+import { featuredWork } from "@/data/projects";
 import Reveal from "@/components/motion/Reveal";
 
 // Smaragdno svetlo i pruge desno; tamni sloj sleva cuva citljivost naslova.
@@ -23,52 +25,98 @@ export function CheckIcon() {
   );
 }
 
+function BrowserShot({ src, alt, domain, sizes }: { src: string; alt: string; domain: string; sizes: string }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b1511] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+      <div className="flex items-center gap-2 border-b border-white/[0.06] bg-black/40 px-3 py-2">
+        <span className="flex gap-1" aria-hidden>
+          <span className="h-2 w-2 rounded-full bg-white/15" />
+          <span className="h-2 w-2 rounded-full bg-white/15" />
+          <span className="h-2 w-2 rounded-full bg-white/15" />
+        </span>
+        <span className="mx-auto truncate rounded bg-white/[0.06] px-3 py-0.5 text-[10px] text-[#93b8aa]">{domain}</span>
+        <span className="w-6" aria-hidden />
+      </div>
+      <div className="relative aspect-[16/10]">
+        <Image src={src} alt={alt} fill priority className="object-cover object-top" sizes={sizes} />
+      </div>
+    </div>
+  );
+}
+
+// Kolaz pravih sajtova desno od naslova: posetilac odmah vidi rad, ne samo obecanje.
+function HeroCollage({ locale }: { locale: Locale }) {
+  const [noor, cannon] = featuredWork[locale].items;
+
+  return (
+    <div className="relative mx-auto aspect-[6/5] w-full max-w-[600px]" aria-label={featuredWork[locale].eyebrow}>
+      <div className="absolute right-0 top-0 w-[84%]">
+        <BrowserShot src={noor.image} alt={`${noor.name} (${noor.domain})`} domain={noor.domain} sizes="(max-width: 1024px) 80vw, 500px" />
+      </div>
+      <div className="absolute bottom-[4%] left-0 w-[72%]">
+        <BrowserShot src={cannon.image} alt={`${cannon.name} (${cannon.domain})`} domain={cannon.domain} sizes="(max-width: 1024px) 70vw, 430px" />
+      </div>
+      <div className="absolute bottom-0 right-[3%] w-[24%] overflow-hidden rounded-[22px] border-[5px] border-[#0b1511] bg-[#0b1511] shadow-[0_30px_70px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
+        <div className="relative aspect-[390/844]">
+          <Image src={noor.mobileImage} alt={`${noor.name}, mobile`} fill priority className="object-cover object-top" sizes="150px" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero({ locale }: { locale: Locale }) {
   const { hero } = siteContent[locale];
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#04211a] px-6 pb-28 pt-40 sm:px-8 lg:px-10 lg:pb-32 lg:pt-52">
+    <section className="relative isolate overflow-hidden bg-[#04211a] px-6 pb-24 pt-36 sm:px-8 lg:px-10 lg:pb-28 lg:pt-44">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {beams.map((style, index) => (
           <div key={index} className="absolute" style={style} />
         ))}
       </div>
 
-      <Reveal direction="up" className="mx-auto max-w-[1200px]">
-        <h1 className="max-w-[920px] text-[clamp(2.75rem,6.4vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
-          {hero.titleTop}
-          <br />
-          <span className="text-[#6ee7b7]">{hero.titleAccent}</span>
-        </h1>
+      <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <Reveal direction="up">
+          <h1 className="text-[clamp(2.4rem,4.1vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-white [text-wrap:balance]">
+            {hero.titleTop}
+            <br />
+            <span className="text-[#6ee7b7]">{hero.titleAccent}</span>
+          </h1>
 
-        <p className="mt-8 max-w-[620px] text-lg leading-8 text-[#bfd9ce] sm:text-xl sm:leading-9">
-          {hero.subtitle}
-        </p>
+          <p className="mt-7 max-w-[560px] text-lg leading-8 text-[#bfd9ce]">
+            {hero.subtitle}
+          </p>
 
-        <div className="mt-10 flex flex-wrap gap-3.5">
-          <Link
-            href={localePath(previewContactPath, locale)}
-            className="rounded-lg bg-white px-7 py-4 text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
-          >
-            {hero.primaryCta}
-          </Link>
-          <a
-            href="#work"
-            className="rounded-lg border border-[rgba(110,231,183,0.35)] bg-[rgba(4,40,31,0.6)] px-[26px] py-[15px] text-base font-bold text-white transition hover:border-[#6ee7b7]"
-          >
-            {hero.secondaryCta}
-          </a>
-        </div>
+          <div className="mt-10 flex flex-wrap gap-3.5">
+            <Link
+              href={localePath(previewContactPath, locale)}
+              className="rounded-lg bg-white px-7 py-4 text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
+            >
+              {hero.primaryCta}
+            </Link>
+            <a
+              href="#work"
+              className="rounded-lg border border-[rgba(110,231,183,0.35)] bg-[rgba(4,40,31,0.6)] px-[26px] py-[15px] text-base font-bold text-white transition hover:border-[#6ee7b7]"
+            >
+              {hero.secondaryCta}
+            </a>
+          </div>
 
-        <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold text-[#93b8aa]">
-          {hero.checks.map((check) => (
-            <li key={check} className="inline-flex items-center gap-2">
-              <CheckIcon />
-              {check}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+          <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold text-[#93b8aa]">
+            {hero.checks.map((check) => (
+              <li key={check} className="inline-flex items-center gap-2">
+                <CheckIcon />
+                {check}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal direction="up" delay={0.15}>
+          <HeroCollage locale={locale} />
+        </Reveal>
+      </div>
     </section>
   );
 }
