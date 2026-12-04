@@ -20,8 +20,8 @@ export default async function Home() {
   return (
     <main className="overflow-hidden">
       <Hero locale={locale} />
-      <HowItWorks locale={locale} />
       <ProjectsPreview locale={locale} />
+      <HowItWorks locale={locale} />
       <ServicesPreview locale={locale} />
       <Pricing locale={locale} />
       <CTA locale={locale} />

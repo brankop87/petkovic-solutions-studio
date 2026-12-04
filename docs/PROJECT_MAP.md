@@ -1,6 +1,6 @@
 # PETKOVIC SOLUTIONS — PROJECT MAP
 
-> Ažurirano: 2026-10-20. Odražava stvarno stanje repo-a. Za „gde sam stao / šta dalje" vidi **[STATUS.md](STATUS.md)** (sidro).
+> Ažurirano: 2026-12-04. Odražava stvarno stanje repo-a. Za „gde sam stao / šta dalje" vidi **[STATUS.md](STATUS.md)** (sidro).
 
 ## STATUS
 - **LIVE** na https://petkovicsolutions.com (EN) i https://petkovicsolutions.com/sr (SR)
@@ -44,11 +44,13 @@ app/
   api/contact/route.ts   slanje mejla (escape + validacija + honeypot + rate limit)
   layout.tsx             root layout + <html lang> + SEO metadata
   robots.ts  sitemap.ts  (/robots.txt, /sitemap.xml sa hreflang alternativama)
-  opengraph-image.tsx    OG slika 1200×630
+  opengraph-image.tsx    OG slika 1200×630 (EN); sr/opengraph-image.tsx (SR), oba preko lib/og-home.tsx
+  sr/giveaway/           Black Friday giveaway 2026, završena verzija (samo SR, nije u nav/sitemap)
   globals.css            design tokeni (CSS varijable)
 
 components/
-  home/                  Hero, ProjectsPreview, ServicesPreview, Pricing, WhyUs, CTA
+  home/                  Hero, ProjectsPreview, HowItWorks, ServicesPreview, Pricing, CTA
+  work/WorkCards         kartice pravih radova (početna + /projekti)
   layout/                Navbar, Footer, SiteChrome, LanguageSwitcher
   contact/ContactForm    client deo kontakt strane
   i18n/LocaleProvider     client locale kontekst (iz usePathname)
@@ -56,8 +58,9 @@ components/
   ChatbotWidget.tsx       plutajući chat (desno dole)
 
 data/  (sav tekst je Record<Locale, ...> — EN + SR)
-  site.ts     hero+card, proof, services/process intro+steps, cta; brand/contact/siteUrl
-  projects.ts portfolio (Live + Concept) + projectsSection labele
+  site.ts     hero, services intro, howItWorks (3 koraka), cta; previewContactPath; brand/contact/siteUrl
+  projects.ts featuredWork: samo pravi, živi radovi (početna + /projekti)
+  giveaway.ts tekst giveaway strane (SR)
   services.ts 3 usluge + servicesLabels
   pricing.ts  dva pojasa: EN (USD) / SR (EUR)
   pages.ts    tekst podstranica (onama/usluge/projekti/kontakt)
@@ -73,7 +76,9 @@ lib/
 
 ## HOMEPAGE STRUCTURE
 `app/page.tsx` čita `getLocale()` i renderuje sa `locale` propom:
-1. Hero → 2. ProjectsPreview (Selected Work) → 3. ServicesPreview → 4. Pricing → 5. WhyUs (How we work) → 6. CTA
+1. Hero (besplatan preview) → 2. ProjectsPreview (Live work) → 3. HowItWorks (3 koraka) → 4. ServicesPreview → 5. Pricing → 6. CTA
+
+Sva glavna dugmad vode na `/kontakt?tema=preview` (`previewContactPath`), koji ima svoj naslov i tekst dugmeta.
 
 `SiteChrome` dodaje Navbar + Footer + ChatbotWidget na sve rute.
 
@@ -89,15 +94,19 @@ lib/
 ---
 
 ## PORTFOLIO (data/projects.ts)
-**Live:** Noor Beauty Center (noorbeauty.rs) · Marko Prevoznik · The Cannon (Arsenal blog)
-**Concept:** Meridian Properties (→ /demos/demo-realestate.html) · APEX Fitness (→ /demos/demo-gym.html)
+Samo pravi, živi sajtovi: **Noor Beauty Center** (noorbeauty.rs, klijent) · **The Cannon** (cannonculture.com, naš projekat).
+Slike: `public/images/projects/*.jpg`, snimci živih sajtova 1600×1000; kad se osveže, fajl dobija NOVO ime (keš slika ide po imenu).
+- Bez rezultata, brojki i citata dok ih klijent ne potvrdi.
+- Marko Prevoznik se ne prikazuje (posao nije registrovan).
+- Demoi za prospekte idu na demo.petkovicsolutions.com (repo Petkovic Demos), **nikad** u `public/` ovog sajta. Stari `public/demos/` obrisan 2026-12-04.
 
 ---
 
 ## POZICIONIRANJE
 - **Dvojezičan**, EN primaran + SR prekidač. Market-neutral (skinuto tvrdo „US").
-- Offer ladder: besplatan audit → landing → website → AI add-on/retainer.
-- Cene, dva pojasa (vezana za jezik): Premium EN od $1.200/$3.000/$600 · Lokalni SR od €400/€900/€250. Uvek „od", tačna ponuda posle audita.
+- Ponuda: **besplatan preview** (napravimo stranu sa imenom klijenta, plaća samo ako mu se svidi) → landing → website → AI add-on/retainer.
+- Niše u hero-u: berbernice, saloni, čišćenje, auto-servisi.
+- Cene, dva pojasa (vezana za jezik): Premium EN od $1.200/$3.000/$600 · Lokalni SR od €400/€900/€250. Uvek „od", tačna cena se dogovara pre početka rada.
 
 ---
 

@@ -24,8 +24,6 @@ type PagesContent = {
     eyebrow: string;
     title: string;
     intro: string;
-    conceptDirections: string;
-    conceptNote: string;
   };
   contact: {
     eyebrow: string;
@@ -101,11 +99,9 @@ export const pages: Record<Locale, PagesContent> = {
     },
     work: {
       eyebrow: "Work",
-      title: "Stronger project framing, stronger studio perception.",
+      title: "Real sites. Live right now.",
       intro:
-        "Projects should not read like gallery cards. They should explain what needed to improve, what the work focused on, and why the final result matters for the business.",
-      conceptDirections: "Concept directions",
-      conceptNote: "Useful for showing range, but clearly separated from live work",
+        "One site for a client, one of our own. Not mockups: open them and click around. More client work is on the way.",
     },
     contact: {
       eyebrow: "Contact",
@@ -182,11 +178,9 @@ export const pages: Record<Locale, PagesContent> = {
     },
     work: {
       eyebrow: "Radovi",
-      title: "Jače predstavljanje projekata, jači utisak o studiju.",
+      title: "Pravi sajtovi. Uživo, sada.",
       intro:
-        "Projekti ne treba da izgledaju kao galerijske kartice. Treba da objasne šta je trebalo poboljšati, na šta je rad bio fokusiran i zašto je krajnji rezultat važan za biznis.",
-      conceptDirections: "Konceptni smerovi",
-      conceptNote: "Korisno za prikaz raspona, ali jasno odvojeno od živih radova",
+        "Jedan sajt za klijenta, jedan naš. Nisu makete: otvori ih i klikni okolo. Novi radovi za klijente su u izradi.",
     },
     contact: {
       eyebrow: "Kontakt",

@@ -4,11 +4,24 @@
 
 > **Vidi i [SAJT_CHECKLIST.md](SAJT_CHECKLIST.md)** — bezbednosne ispravke od 2026-09-20 i pravila da se ne ponove.
 
-**Poslednje ažuriranje:** 2026-10-20
+**Poslednje ažuriranje:** 2026-12-04
 **Aktivna grana:** `main` (Faze 4 i 5 merge-ovane i deployovane)
 **Živi sajt (`main` → petkovicsolutions.com):** ✅ **UŽIVO** — redizajn (dvojezično EN/SR, pricing, Playfair) + bezbednosne ispravke + `/sr` SEO (Faza 4) + scroll animacije (Faza 5). Potvrđeno na produkciji.
 
 ---
+
+## 2026-12-04 — Redizajn početne: besplatan preview + pravi radovi
+
+Sajt je delovao generički, a ponuda (audit) nije bila jasna. Nova poruka: „vidi svoj novi sajt pre nego što platiš“.
+
+- **Hero:** tamnozelen (#04211a, akcenat #6ee7b7, svetlosni zraci), naslov „See your new website before you pay a dollar“ / „Pogledaj svoj novi sajt pre nego što platiš ijedan dinar“, niše: berbernice, saloni, čišćenje, auto-servisi.
+- **Live work** odmah ispod hero-a: samo Noor i The Cannon, pravi snimci sajtova, bez rezultata. Ista sekcija je i strana /projekti.
+- **How it works:** 3 koraka + obećanje „ništa ne plaćaš dok ne odobriš preview“. Stari audit proces (WhyUs) izbačen.
+- Sva glavna dugmad → `/kontakt?tema=preview`. Nove OG kartice za `/` i `/sr`.
+- Obrisano: Marko Prevoznik iz portfolija, koncepti (nekretnine, teretana), ceo `public/demos/` (demoi za prospekte su bili javni na glavnom domenu).
+- Giveaway strana prebačena u završenu verziju (pobednik objavljen, pravila ostaju do predaje sajta).
+
+**Status: ✅ UŽIVO.**
 
 ## 2026-10-20 — Faza 5: scroll animacije
 
