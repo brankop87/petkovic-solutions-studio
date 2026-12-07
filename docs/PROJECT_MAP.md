@@ -76,7 +76,7 @@ lib/
 
 ## HOMEPAGE STRUCTURE
 `app/page.tsx` čita `getLocale()` i renderuje sa `locale` propom:
-1. Hero (besplatan preview + kolaž Noor/The Cannon) → 2. ProjectsPreview (Live work, redovi) → 3. Includes `#services` (8 stvari koje svaki sajt ima) → 4. Trades (berbernice, saloni, čišćenje, auto-servisi) → 5. HowItWorks `#how` → 6. Pricing `#pricing` → 7. Faq `#faq` → 8. CTA
+1. Hero (besplatan preview + kolaž Noor/The Cannon) → 2. ProjectsPreview (Live work, redovi) → 3. Includes `#services` (8 stvari koje svaki sajt ima) → 4. Trades (berbernice, saloni, čišćenje, auto-servisi; svaka kartica = screenshot izmišljenog primer-sajta sa `demo.petkovicsolutions.com/samples/<slug>`, slike u `public/images/samples/`) → 5. HowItWorks `#how` → 6. Pricing `#pricing` → 7. Faq `#faq` → 8. CTA
 
 Sva glavna dugmad vode na `/kontakt?tema=preview` (`previewContactPath`), koji ima svoj naslov i tekst dugmeta.
 

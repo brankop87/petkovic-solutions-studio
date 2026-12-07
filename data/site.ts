@@ -35,7 +35,9 @@ type SiteContent = {
     eyebrow: string;
     title: string;
     aside: string;
-    items: { name: string; points: string[] }[];
+    sampleLink: string;
+    sampleTag: string;
+    items: { name: string; points: string[]; sample: { slug: string; name: string } }[];
   };
   faq: {
     eyebrow: string;
@@ -89,22 +91,28 @@ export const siteContent: Record<Locale, SiteContent> = {
     trades: {
       eyebrow: "Built for your trade",
       title: "We know what your customers look for.",
-      aside: "Four kinds of businesses, four different jobs for the website.",
+      aside: "One sample site for each trade. The businesses are made up, the design is real. Yours gets built the same way, with your name, prices and photos.",
+      sampleLink: "Open sample site",
+      sampleTag: "Sample",
       items: [
         {
           name: "Barbershops",
+          sample: { slug: "barbershop", name: "Ironside Barber Co." },
           points: ["Book online or call in one tap", "Price list for cuts, fades and shaves", "Your Instagram work as a gallery"],
         },
         {
           name: "Hair & nail salons",
+          sample: { slug: "salon", name: "Juniper Hair Studio" },
           points: ["Services with prices and duration", "Booking through the app you already use", "Before and after photos"],
         },
         {
           name: "Cleaning services",
+          sample: { slug: "cleaning", name: "BrightNest Cleaning" },
           points: ["Quote request form", "Areas you cover and what is included", "Reviews from homes and offices"],
         },
         {
           name: "Auto shops",
+          sample: { slug: "auto-repair", name: "Torque & Tread Auto" },
           points: ["Services and opening hours at a glance", "Call and get directions in one tap", "Your Google reviews up front"],
         },
       ],
@@ -199,22 +207,28 @@ export const siteContent: Record<Locale, SiteContent> = {
     trades: {
       eyebrow: "Za tvoju vrstu posla",
       title: "Znamo šta tvoje mušterije traže.",
-      aside: "Četiri vrste posla, četiri različita zadatka za sajt.",
+      aside: "Po jedan primer-sajt za svaku vrstu posla. Firme su izmišljene, dizajn je pravi. Tvoj pravimo isto, sa tvojim imenom, cenama i slikama.",
+      sampleLink: "Otvori primer",
+      sampleTag: "Primer",
       items: [
         {
           name: "Berbernice",
+          sample: { slug: "barbershop", name: "Ironside Barber Co." },
           points: ["Zakazivanje online ili poziv jednim dodirom", "Cenovnik šišanja, fejda i brijanja", "Tvoji radovi sa Instagrama kao galerija"],
         },
         {
           name: "Frizerski i nail saloni",
+          sample: { slug: "salon", name: "Juniper Hair Studio" },
           points: ["Usluge sa cenom i trajanjem", "Zakazivanje kroz aplikaciju koju već koristiš", "Slike pre i posle"],
         },
         {
           name: "Servisi za čišćenje",
+          sample: { slug: "cleaning", name: "BrightNest Cleaning" },
           points: ["Forma za upit i procenu", "Delovi grada koje pokrivaš i šta je uključeno", "Recenzije iz stanova i kancelarija"],
         },
         {
           name: "Auto-servisi",
+          sample: { slug: "auto-repair", name: "Torque & Tread Auto" },
           points: ["Usluge i radno vreme na prvi pogled", "Poziv i put do servisa jednim dodirom", "Tvoje Google recenzije na vidnom mestu"],
         },
       ],

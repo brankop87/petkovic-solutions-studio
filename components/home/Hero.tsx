@@ -25,7 +25,19 @@ export function CheckIcon() {
   );
 }
 
-function BrowserShot({ src, alt, domain, sizes }: { src: string; alt: string; domain: string; sizes: string }) {
+export function BrowserShot({
+  src,
+  alt,
+  domain,
+  sizes,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  domain: string;
+  sizes: string;
+  priority?: boolean;
+}) {
   return (
     <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b1511] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
       <div className="flex items-center gap-2 border-b border-white/[0.06] bg-black/40 px-3 py-2">
@@ -38,7 +50,7 @@ function BrowserShot({ src, alt, domain, sizes }: { src: string; alt: string; do
         <span className="w-6" aria-hidden />
       </div>
       <div className="relative aspect-[16/10]">
-        <Image src={src} alt={alt} fill priority className="object-cover object-top" sizes={sizes} />
+        <Image src={src} alt={alt} fill priority={priority} className="object-cover object-top" sizes={sizes} />
       </div>
     </div>
   );
@@ -51,10 +63,10 @@ function HeroCollage({ locale }: { locale: Locale }) {
   return (
     <div className="relative mx-auto aspect-[6/5] w-full max-w-[600px]" aria-label={featuredWork[locale].eyebrow}>
       <div className="absolute right-0 top-0 w-[84%]">
-        <BrowserShot src={noor.image} alt={`${noor.name} (${noor.domain})`} domain={noor.domain} sizes="(max-width: 1024px) 80vw, 500px" />
+        <BrowserShot src={noor.image} alt={`${noor.name} (${noor.domain})`} domain={noor.domain} sizes="(max-width: 1024px) 80vw, 500px" priority />
       </div>
       <div className="absolute bottom-[4%] left-0 w-[72%]">
-        <BrowserShot src={cannon.image} alt={`${cannon.name} (${cannon.domain})`} domain={cannon.domain} sizes="(max-width: 1024px) 70vw, 430px" />
+        <BrowserShot src={cannon.image} alt={`${cannon.name} (${cannon.domain})`} domain={cannon.domain} sizes="(max-width: 1024px) 70vw, 430px" priority />
       </div>
       <div className="absolute bottom-0 right-[3%] w-[24%] overflow-hidden rounded-[22px] border-[5px] border-[#0b1511] bg-[#0b1511] shadow-[0_30px_70px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
         <div className="relative aspect-[390/844]">

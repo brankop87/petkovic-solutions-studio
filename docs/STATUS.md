@@ -22,6 +22,7 @@ Sajt je delovao generički, a ponuda (audit) nije bila jasna. Nova poruka: „vi
 - Giveaway strana prebačena u završenu verziju (pobednik objavljen, pravila ostaju do predaje sajta).
 
 - **2026-12-05 dopuna:** hero dobio kolaž pravih sajtova; radovi u redovima sa činjenicama; nove sekcije „Šta dobijaš“ (Includes), „Za tvoju vrstu posla“ (Trades) i česta pitanja (Faq); stara Services sekcija izbačena. Nove EN cene: $700 / od $1.400 / $49 mesečno. Cene i CTA prebačeni u novi zeleni stil.
+- **2026-12-07:** Trades sekcija dobila 4 izmišljena US primer-sajta (Ironside Barber Co., Juniper Hair Studio, BrightNest Cleaning, Torque & Tread Auto) na `demo.petkovicsolutions.com/samples/*` (Petkovic Demos repo, trajni). Pravi prospect demoi se NE prikazuju bez dozvole firme.
 
 **Status: ✅ UŽIVO.**
 
