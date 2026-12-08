@@ -42,7 +42,7 @@ export default function Trades({ locale }: { locale: Locale }) {
                   aria-label={`${t.sampleLink}: ${trade.sample.name}`}
                 >
                   <BrowserShot
-                    src={`/images/samples/sample-${trade.sample.slug}-2026-12.jpg`}
+                    src={`/images/samples/sample-${trade.sample.slug}-2026-12b.jpg`}
                     alt={`${trade.sample.name}, ${t.sampleTag.toLowerCase()}`}
                     domain={`${SAMPLE_HOST}/samples/${trade.sample.slug}`}
                     sizes="(max-width: 768px) 92vw, 560px"
