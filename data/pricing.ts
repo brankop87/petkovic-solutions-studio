@@ -2,7 +2,7 @@ import { Locale } from "@/data/i18n";
 
 // Tri paketa: srednji je istaknut, a skupi Premium je "sidro" koje srednji cini razumnim.
 // Paketi se razlikuju po onome sto mi stvarno trosi vreme: broj strana, ko pise tekst,
-// krugovi izmena i rok. US: nikad ispod $700. SR: nikad ispod €400.
+// krugovi izmena i rok (rok tece od kad stigne materijal klijenta). US: nikad ispod $700. SR: nikad ispod €400.
 export type PricingTier = {
   name: string;
   price: string;
@@ -32,12 +32,12 @@ export const pricing: Record<Locale, PricingContent> = {
     title: "One fixed price. Paid only if you love it.",
     description:
       "You see the free preview first. If you want it, you pay one fixed price, agreed before you approve anything. No deposits, no surprise invoices.",
-    currencyNote: "Prices in USD.",
+    currencyNote: "Prices in USD. Timelines start once we have your text and photos.",
     tiers: [
       {
         name: "One-page site",
         price: "$700",
-        note: "One-time · ready in 7 days",
+        note: "One-time · ready in 5 days",
         tagline: "Everything most local shops need, on one fast page.",
         features: [
           "Services, prices, hours and reviews",
@@ -51,7 +51,7 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Business website",
         price: "from $1,400",
-        note: "One-time · ready in 14 days",
+        note: "One-time · ready in 7 days",
         tagline: "More room for your services, photos and details.",
         features: [
           "Up to 5 pages: services, about, gallery, contact",
@@ -92,12 +92,12 @@ export const pricing: Record<Locale, PricingContent> = {
     title: "Jasne cene, bez iznenađenja.",
     description:
       "Prvo vidiš besplatan preview. Konačnu cenu dogovaramo pre nego što bilo šta odobriš.",
-    currencyNote: "Cene u evrima.",
+    currencyNote: "Cene u evrima. Rok teče od kad dobijemo tvoje tekstove i slike.",
     tiers: [
       {
         name: "Landing stranica",
         price: "od €400",
-        note: "Jednokratno · gotovo za 7 dana",
+        note: "Jednokratno · gotovo za 5 dana",
         tagline: "Jedna fokusirana strana za poziv ili upit.",
         gift: "Uz to gratis: sređen Google profil, ili domen ako profil već imaš",
         features: [
@@ -111,7 +111,7 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Sajt za biznis",
         price: "od €750",
-        note: "Jednokratno · gotovo za 14 dana",
+        note: "Jednokratno · gotovo za 7 dana",
         tagline: "Više prostora za usluge, slike i detalje.",
         features: [
           "Do 5 strana: usluge, o nama, galerija, kontakt",

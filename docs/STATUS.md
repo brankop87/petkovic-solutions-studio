@@ -19,7 +19,7 @@ Početna je bila jedan tamnozeleni zid, sa istim šablonom u svakoj sekciji i be
 - **Cene:**
   - US: $700 / **$1,400** (istaknuto) / Premium $3,500.
   - SR: €400 (+ Google profil ili domen gratis) / **€750** / Premium od €2.000.
-  - Paketi se razlikuju po broju strana, po tome ko piše tekst, po broju krugova izmena (1/2/3) i po roku.
+  - Paketi se razlikuju po broju strana, po tome ko piše tekst, po broju krugova izmena (1/2/3) i po roku: 5 dana / 7 dana / po dogovoru. Rok teče od kad stigne materijal klijenta.
   - Dodaci: održavanje $49 ili €30 mesečno, AI, posebni zahtevi.
 - **Izbačeno sa početne:** Includes i Trades (komponente obrisane).
 - **Nove slike** (nova imena): `projects/minicinke-2026-12.jpg`, `projects/minicinke-mobile-2026-12.jpg`, `samples/sample-serenity-spa-2026-12.jpg`.
