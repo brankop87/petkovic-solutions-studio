@@ -10,7 +10,7 @@
 
 ---
 
-## 2026-12-19 — Novi izgled početne (grana `redizajn-dec-2026`, NIJE uživo)
+## 2026-12-19 — Novi izgled početne
 
 Početna je bila jedan tamnozeleni zid, sa istim šablonom u svakoj sekciji i bez ljudi i recenzija. Novi ritam je tamno → svetlo → tamno, a svaka stvar se pojavljuje samo jednom.
 
@@ -24,7 +24,7 @@ Početna je bila jedan tamnozeleni zid, sa istim šablonom u svakoj sekciji i be
 - **Izbačeno sa početne:** Includes i Trades (komponente obrisane).
 - **Nove slike** (nova imena): `projects/minicinke-2026-12.jpg`, `projects/minicinke-mobile-2026-12.jpg`, `samples/sample-serenity-spa-2026-12.jpg`.
 
-**Status: čeka Brankovo odobrenje pre merge-a u `main`.**
+**Status: ✅ UŽIVO (Branko odobrio 2026-12-19, main 53f8c2e).**
 
 ## 2026-12-04 — Redizajn početne: besplatan preview + pravi radovi
 
