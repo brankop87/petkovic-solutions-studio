@@ -14,7 +14,9 @@ export type Review = {
 
 // "Trenutno u izradi": ime klijenta SAMO uz njegovu dozvolu. Drzi najvise 4-6 nedelja;
 // kad sajt ode uzivo, prebaci ga u items, a ako zapne, obrisi ga odavde.
-export type InProgress = { name: string; status: string };
+// stage = indeks u inProgress.stages (0 dogovor, 1 dizajn, 2 sadrzaj, 3 uzivo) = korak koji je SADA u toku.
+// Pomeri ga rucno kad projekat napreduje.
+export type InProgress = { name: string; stage: number };
 
 export type FeaturedWork = {
   name: string;
@@ -38,7 +40,7 @@ export const featuredWork: Record<
     aside: string;
     visit: string;
     items: FeaturedWork[];
-    inProgress: { title: string; aside: string; items: InProgress[] };
+    inProgress: { title: string; aside: string; stages: string[]; items: InProgress[] };
   }
 > = {
   en: {
@@ -103,7 +105,8 @@ export const featuredWork: Record<
     inProgress: {
       title: "In progress",
       aside: "These join the list above as soon as they go live.",
-      items: [{ name: "Ljubav od neba", status: "Final stage · launching soon" }],
+      stages: ["Agreed", "Design", "Content", "Live"],
+      items: [{ name: "Ljubav od neba", stage: 1 }],
     },
   },
   sr: {
@@ -168,7 +171,8 @@ export const featuredWork: Record<
     inProgress: {
       title: "Trenutno u izradi",
       aside: "Čim odu uživo, pridružuju se radovima iznad.",
-      items: [{ name: "Ljubav od neba", status: "Završna faza · uskoro uživo" }],
+      stages: ["Dogovor", "Dizajn", "Sadržaj", "Uživo"],
+      items: [{ name: "Ljubav od neba", stage: 1 }],
     },
   },
 };

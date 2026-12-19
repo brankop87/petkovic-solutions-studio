@@ -115,19 +115,46 @@ export default function ProjectsPreview({ locale }: { locale: Locale }) {
         )}
 
         {t.inProgress.items.length > 0 && (
-          <div className="mt-7 grid items-center gap-x-7 gap-y-3.5 rounded-[18px] border border-dashed border-[#c9d9d1] px-5 py-[18px] md:grid-cols-[auto_1fr]">
+          <div className="mt-7 grid items-center gap-x-10 gap-y-5 rounded-[22px] border border-dashed border-[#c9d9d1] bg-[linear-gradient(120deg,#fffaf0,#ffffff_45%)] px-6 py-6 md:grid-cols-[minmax(0,240px)_1fr]">
             <div>
               <div className="flex items-center gap-2.5">
-                <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#f59e0b] shadow-[0_0_0_4px_rgba(245,158,11,0.18)]" />
-                <span className="font-bold text-[#0d1f1a]">{t.inProgress.title}</span>
+                <span aria-hidden className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#f59e0b] opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
+                </span>
+                <span className="text-lg font-extrabold text-[#0d1f1a]">{t.inProgress.title}</span>
               </div>
-              <div className="mt-1 pl-5 text-[14.5px] text-[#56685f]">{t.inProgress.aside}</div>
+              <div className="mt-1 pl-5 text-[14.5px] leading-6 text-[#56685f]">{t.inProgress.aside}</div>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-3">
               {t.inProgress.items.map((item) => (
-                <li key={item.name} className="grid gap-0.5 rounded-xl bg-[#f3f7f5] px-3.5 py-3">
-                  <span className="text-base font-bold text-[#0d1f1a]">{item.name}</span>
-                  <span className="text-[13px] font-bold text-[#b45309]">{item.status}</span>
+                <li key={item.name} className="rounded-2xl border border-[#efe6d4] bg-white px-5 py-4 shadow-[0_10px_30px_rgba(4,33,26,0.06)]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <span className="text-xl font-extrabold tracking-[-0.01em] text-[#0d1f1a]">{item.name}</span>
+                    <span className="text-[13px] font-bold text-[#b45309]">
+                      {t.inProgress.stages[item.stage]} · {item.stage + 1}/{t.inProgress.stages.length}
+                    </span>
+                  </div>
+                  {/* traka napretka: zavrseni koraci zeleni, trenutni narandzast, ostali sivi */}
+                  <ol className="mt-3.5 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${t.inProgress.stages.length}, minmax(0, 1fr))` }}>
+                    {t.inProgress.stages.map((stage, index) => {
+                      const done = index < item.stage;
+                      const now = index === item.stage;
+                      return (
+                        <li key={stage} className="min-w-0">
+                          <div className={`h-1.5 rounded-full ${done ? "bg-[#0b6b52]" : now ? "bg-[#f59e0b]" : "bg-[#e3ebe7]"}`} />
+                          <div
+                            className={`mt-1.5 truncate text-[12.5px] ${
+                              done ? "font-semibold text-[#0b6b52]" : now ? "font-bold text-[#b45309]" : "text-[#8a9a92]"
+                            }`}
+                          >
+                            {done ? "✓ " : ""}
+                            {stage}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
                 </li>
               ))}
             </ul>
