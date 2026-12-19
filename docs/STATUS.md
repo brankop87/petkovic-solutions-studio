@@ -15,7 +15,7 @@
 Početna je bila jedan tamnozeleni zid, sa istim šablonom u svakoj sekciji i bez ljudi i recenzija. Novi ritam je tamno → svetlo → tamno, a svaka stvar se pojavljuje samo jednom.
 
 - **Hero:** kolaž izmišljenih primer-sajtova (Serenity Spa, Ironside, Juniper) sa natpisom „ovako izgleda tvoj besplatan preview“ i dugmićima za 5 delatnosti. Ispod glavnog dugmeta je Markova Google recenzija (MiniČinke): na SR original, na EN prevod sa oznakom.
-- **Radovi (svetlo):** MiniČinke velik, sa činjenicama i celom recenzijom. Noor i The Cannon su kartice. Ispod je kutija „Trenutno u izradi“ (Ljubav od neba). Ime klijenta ide samo uz njegovu dozvolu; drži se najviše 4–6 nedelja.
+- **Radovi (svetlo):** MiniČinke velik, sa činjenicama i celom recenzijom. Noor i The Cannon su kartice. Ispod je kutija „Trenutno u izradi“ (Ljubav do neba). Ime klijenta ide samo uz njegovu dozvolu; drži se najviše 4–6 nedelja.
 - **Cene:**
   - US: $700 / **$1,400** (istaknuto) / Premium $3,500.
   - SR: €400 (+ Google profil ili domen gratis) / **€750** / Premium od €2.000.

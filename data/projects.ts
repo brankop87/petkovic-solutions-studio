@@ -106,7 +106,7 @@ export const featuredWork: Record<
       title: "In progress",
       aside: "These join the list above as soon as they go live.",
       stages: ["Agreed", "Design", "Content", "Live"],
-      items: [{ name: "Ljubav od neba", stage: 1 }],
+      items: [{ name: "Ljubav do neba", stage: 1 }],
     },
   },
   sr: {
@@ -172,7 +172,7 @@ export const featuredWork: Record<
       title: "Trenutno u izradi",
       aside: "Čim odu uživo, pridružuju se radovima iznad.",
       stages: ["Dogovor", "Dizajn", "Sadržaj", "Uživo"],
-      items: [{ name: "Ljubav od neba", stage: 1 }],
+      items: [{ name: "Ljubav do neba", stage: 1 }],
     },
   },
 };
