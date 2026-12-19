@@ -49,7 +49,7 @@ app/
   globals.css            design tokeni (CSS varijable)
 
 components/
-  home/                  Hero (+ kolaž pravih sajtova), ProjectsPreview, Includes, Trades, HowItWorks, Pricing, Faq, CTA
+  home/                  Hero (+ kolaž primer-sajtova i recenzija), ProofStrip, ProjectsPreview, HowItWorks, Pricing, Faq, CTA
   work/WorkCards         kartice pravih radova (početna + /projekti)
   layout/                Navbar, Footer, SiteChrome, LanguageSwitcher
   contact/ContactForm    client deo kontakt strane
@@ -76,7 +76,7 @@ lib/
 
 ## HOMEPAGE STRUCTURE
 `app/page.tsx` čita `getLocale()` i renderuje sa `locale` propom:
-1. Hero (besplatan preview + kolaž Noor/The Cannon) → 2. ProjectsPreview (Live work, redovi) → 3. Includes `#services` (8 stvari koje svaki sajt ima) → 4. Trades (berbernice, saloni, čišćenje, auto-servisi; svaka kartica = screenshot izmišljenog primer-sajta sa `demo.petkovicsolutions.com/samples/<slug>`, slike u `public/images/samples/`) → 5. HowItWorks `#how` → 6. Pricing `#pricing` → 7. Faq `#faq` → 8. CTA
+1. Hero, tamno: besplatan preview, Markova recenzija ispod dugmeta, kolaž IZMIŠLJENIH primer-sajtova (Serenity Spa napred, berbernica i salon iza) i dugmići za delatnosti ka `demo.petkovicsolutions.com` (`siteContent.trades`) → 2. ProofStrip, svetla traka (`siteContent.proof`) → 3. ProjectsPreview `#work`, svetlo: prvi rad iz `data/projects.ts` velik sa recenzijom (MiniČinke), ostali kao kartice, plus kutija "Trenutno u izradi" (`inProgress`) → 4. HowItWorks `#how`, svetlo → 5. Pricing `#pricing`, tamno: 3 paketa, srednji beo i izdignut, red dodataka → 6. Faq `#faq`, svetlo → 7. CTA, tamno. Pravilo: svaka stvar se pojavljuje samo jednom (primeri gore, pravi radovi u sredini).
 
 Sva glavna dugmad vode na `/kontakt?tema=preview` (`previewContactPath`), koji ima svoj naslov i tekst dugmeta.
 

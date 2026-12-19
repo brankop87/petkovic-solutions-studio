@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
-import { previewContactPath, siteContent } from "@/data/site";
+import { previewContactPath, sampleHost, siteContent } from "@/data/site";
 import { featuredWork } from "@/data/projects";
 import Reveal from "@/components/motion/Reveal";
 
@@ -17,9 +17,10 @@ const beams: React.CSSProperties[] = [
   { inset: 0, background: "linear-gradient(90deg, rgba(4,33,26,0.92) 0%, rgba(4,33,26,0.55) 38%, rgba(4,33,26,0) 62%)" },
 ];
 
-export function CheckIcon() {
+// Na tamnoj pozadini mint, na svetloj tamnozelena (kontrast).
+export function CheckIcon({ color = "#6ee7b7" }: { color?: string }) {
   return (
-    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12l5 5L19 7" />
     </svg>
   );
@@ -56,24 +57,80 @@ export function BrowserShot({
   );
 }
 
-// Kolaz pravih sajtova desno od naslova: posetilac odmah vidi rad, ne samo obecanje.
-function HeroCollage({ locale }: { locale: Locale }) {
-  const [noor, cannon] = featuredWork[locale].items;
+// Kolaz izmisljenih primer-sajtova desno od naslova: pokazuje PONUDU (ovako izgleda tvoj
+// preview), a ne jedan rad. Pravi radovi su samo u sekciji ispod, da se nista ne ponavlja.
+// Primer-sajtovi zive na demo poddomenu; ovde su samo njihovi snimci.
+function SampleCollage({ locale }: { locale: Locale }) {
+  const { hero, trades } = siteContent[locale];
 
   return (
-    <div className="relative mx-auto aspect-[6/5] w-full max-w-[600px]" aria-label={featuredWork[locale].eyebrow}>
-      <div className="absolute right-0 top-0 w-[84%]">
-        <BrowserShot src={noor.image} alt={`${noor.name} (${noor.domain})`} domain={noor.domain} sizes="(max-width: 1024px) 80vw, 500px" priority />
-      </div>
-      <div className="absolute bottom-[4%] left-0 w-[72%]">
-        <BrowserShot src={cannon.image} alt={`${cannon.name} (${cannon.domain})`} domain={cannon.domain} sizes="(max-width: 1024px) 70vw, 430px" priority />
-      </div>
-      <div className="absolute bottom-0 right-[3%] w-[24%] overflow-hidden rounded-[22px] border-[5px] border-[#0b1511] bg-[#0b1511] shadow-[0_30px_70px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
-        <div className="relative aspect-[390/844]">
-          <Image src={noor.mobileImage} alt={`${noor.name}, mobile`} fill priority className="object-cover object-top" sizes="150px" />
+    <div>
+      <div className="relative mx-auto w-full max-w-[600px] sm:aspect-[16/11.5]">
+        <div className="absolute left-0 top-0 hidden w-[58%] -rotate-3 opacity-70 sm:block">
+          <BrowserShot src="/images/samples/sample-barbershop-2026-12b.jpg" alt="" domain="ironside barber co." sizes="350px" />
+        </div>
+        <div className="absolute right-0 top-[4%] hidden w-[58%] rotate-3 opacity-70 sm:block">
+          <BrowserShot src="/images/samples/sample-salon-2026-12b.jpg" alt="" domain="juniper hair studio" sizes="350px" />
+        </div>
+        <a
+          href={`${sampleHost}/serenity-spa`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative z-[2] block transition-transform duration-300 hover:-translate-y-1 sm:absolute sm:bottom-0 sm:left-[10%] sm:w-[80%]"
+        >
+          <BrowserShot
+            src="/images/samples/sample-serenity-spa-2026-12.jpg"
+            alt={locale === "sr" ? "Primer sajta za spa i wellness centar" : "Sample website for a spa and wellness studio"}
+            domain="serenity spa"
+            sizes="(max-width: 640px) 92vw, 480px"
+            priority
+          />
+        </a>
+        <div className="absolute -bottom-4 left-1/2 z-[3] -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[13px] font-bold text-[#0d1f1a] shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
+          {hero.collageTag}
         </div>
       </div>
+
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+        <span className="mr-1 text-sm font-semibold text-[#93b8aa]">{trades.label}</span>
+        {trades.items.map((trade) => (
+          <a
+            key={trade.name}
+            href={trade.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[rgba(167,243,208,0.3)] px-3.5 py-1.5 text-sm font-semibold text-[#e8f4ee] transition hover:border-[#6ee7b7] hover:bg-[rgba(110,231,183,0.12)]"
+          >
+            {trade.name}
+          </a>
+        ))}
+      </div>
     </div>
+  );
+}
+
+// Recenzija odmah ispod glavnog dugmeta: tu posetilac odlucuje da li da klikne.
+function HeroReview({ locale }: { locale: Locale }) {
+  const work = featuredWork[locale].items.find((item) => item.review);
+  if (!work?.review) return null;
+  const { review } = work;
+
+  return (
+    <figure className="mt-9 grid max-w-[520px] grid-cols-[44px_1fr] items-start gap-4 rounded-2xl border border-[rgba(167,243,208,0.18)] bg-white/[0.05] px-[18px] py-4">
+      <div aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-[#6ee7b7] text-[17px] font-extrabold text-[#04211a]">
+        {review.author.charAt(0)}
+      </div>
+      <div>
+        <div className="text-[15px] tracking-[2px] text-[#fbbf24]" aria-label={locale === "sr" ? "5 od 5 zvezdica" : "5 out of 5 stars"}>
+          ★★★★★
+        </div>
+        <blockquote className="mt-1 text-[15.5px] leading-6 text-[#e8f4ee]">„{review.short}“</blockquote>
+        <figcaption className="mt-1.5 text-[13.5px] text-[#9fc2b4]">
+          {review.author}
+          {review.note ? ` · ${review.note}` : ""}
+        </figcaption>
+      </div>
+    </figure>
   );
 }
 
@@ -88,7 +145,7 @@ export default function Hero({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-12">
         <Reveal direction="up">
           <h1 className="text-[clamp(2.4rem,4.1vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-white [text-wrap:balance]">
             {hero.titleTop}
@@ -115,18 +172,11 @@ export default function Hero({ locale }: { locale: Locale }) {
             </a>
           </div>
 
-          <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px] font-semibold text-[#93b8aa]">
-            {hero.checks.map((check) => (
-              <li key={check} className="inline-flex items-center gap-2">
-                <CheckIcon />
-                {check}
-              </li>
-            ))}
-          </ul>
+          <HeroReview locale={locale} />
         </Reveal>
 
         <Reveal direction="up" delay={0.15}>
-          <HeroCollage locale={locale} />
+          <SampleCollage locale={locale} />
         </Reveal>
       </div>
     </section>

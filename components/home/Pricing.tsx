@@ -4,11 +4,12 @@ import { pricing } from "@/data/pricing";
 import Reveal from "@/components/motion/Reveal";
 import { CheckIcon } from "@/components/home/Hero";
 
+// Tamna sekcija; istaknuti (srednji) paket je beo i izdignut, da oko odmah padne na njega.
 export default function Pricing({ locale }: { locale: Locale }) {
   const content = pricing[locale];
 
   return (
-    <section id="pricing" className="border-t border-[rgba(110,231,183,0.12)] bg-[#031a14] px-6 py-24 sm:px-8 lg:px-10 lg:py-28">
+    <section id="pricing" className="bg-[#04211a] px-6 py-24 sm:px-8 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <div className="min-w-0 flex-[1_1_560px]">
@@ -20,60 +21,73 @@ export default function Pricing({ locale }: { locale: Locale }) {
           <p className="m-0 flex-[0_1_380px] text-[17px] leading-7 text-[#bfd9ce]">{content.description}</p>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {content.tiers.map((tier, index) => (
-            <Reveal
-              key={tier.name}
-              direction="up"
-              delay={index * 0.1}
-              className={`relative flex h-full flex-col rounded-2xl p-8 ${
-                tier.highlight
-                  ? "border border-[rgba(110,231,183,0.55)] bg-[linear-gradient(150deg,rgba(16,185,129,0.22),rgba(16,185,129,0.05)_60%)] shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
-                  : "border border-[rgba(110,231,183,0.16)] bg-white/[0.025]"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="text-[15px] font-bold text-white">{tier.name}</div>
-                {tier.badge && (
-                  <span className="rounded-full bg-[#6ee7b7] px-3 py-1 text-xs font-extrabold text-[#04211a]">{tier.badge}</span>
+        <div className="mt-14 grid items-stretch gap-5 lg:grid-cols-3">
+          {content.tiers.map((tier, index) => {
+            const hl = !!tier.highlight;
+            return (
+              <Reveal
+                key={tier.name}
+                direction="up"
+                delay={index * 0.1}
+                className={`flex h-full flex-col rounded-[22px] p-8 ${
+                  hl
+                    ? "bg-white text-[#0d1f1a] shadow-[0_40px_100px_rgba(0,0,0,0.35)] lg:-translate-y-3.5"
+                    : "border border-[rgba(167,243,208,0.18)] bg-white/[0.03] text-white"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="text-[15px] font-bold">{tier.name}</div>
+                  {tier.badge && (
+                    <span className="rounded-full bg-[#6ee7b7] px-3 py-1 text-xs font-extrabold text-[#04211a]">{tier.badge}</span>
+                  )}
+                </div>
+
+                <div className="mt-5 text-[clamp(2.5rem,4.2vw,3.25rem)] font-extrabold leading-none tracking-[-0.03em]">{tier.price}</div>
+                {tier.note && <div className={`mt-2 text-sm ${hl ? "text-[#56685f]" : "text-[#9fc2b4]"}`}>{tier.note}</div>}
+
+                <p className={`mt-4 text-base leading-7 ${hl ? "text-[#56685f]" : "text-[#bfd9ce]"}`}>{tier.tagline}</p>
+
+                {tier.gift && (
+                  <div className="mt-4 rounded-[10px] bg-[rgba(110,231,183,0.12)] px-3 py-2.5 text-[14.5px] font-semibold text-[#a7f3d0]">
+                    {tier.gift}
+                  </div>
                 )}
-              </div>
 
-              <div className="mt-5 text-[2.75rem] font-extrabold leading-none tracking-[-0.03em] text-white">{tier.price}</div>
-              {tier.note && <div className="mt-2 text-sm text-[#93b8aa]">{tier.note}</div>}
+                <ul className="mt-6 grid gap-3">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className={`flex items-start gap-3 text-[15px] leading-6 ${hl ? "text-[#0d1f1a]" : "text-white/90"}`}>
+                      <span className="mt-1 shrink-0">
+                        <CheckIcon color={hl ? "#0b6b52" : "#6ee7b7"} />
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
 
-              <p className="mt-5 text-base leading-7 text-[#bfd9ce]">{tier.tagline}</p>
-
-              <ul className="mt-6 grid gap-3">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-[15px] leading-6 text-white/90">
-                    <span className="mt-1 shrink-0">
-                      <CheckIcon />
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto pt-8">
-                <Link
-                  href={localePath(content.cta.href, locale)}
-                  className={
-                    tier.highlight
-                      ? "inline-flex rounded-lg bg-white px-6 py-3.5 text-[15px] font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
-                      : "inline-flex rounded-lg border border-[rgba(110,231,183,0.35)] px-6 py-3.5 text-[15px] font-bold text-white transition hover:border-[#6ee7b7]"
-                  }
-                >
-                  {content.cta.label}
-                </Link>
-              </div>
-            </Reveal>
-          ))}
+                <div className="mt-auto pt-8">
+                  <Link
+                    href={localePath(content.cta.href, locale)}
+                    className={
+                      hl
+                        ? "flex justify-center rounded-xl bg-[#04211a] px-6 py-3.5 text-[15px] font-extrabold text-white transition hover:bg-[#0b3a2d]"
+                        : "flex justify-center rounded-xl border border-[rgba(167,243,208,0.35)] px-6 py-3.5 text-[15px] font-bold text-white transition hover:border-[#6ee7b7]"
+                    }
+                  >
+                    {content.cta.label}
+                  </Link>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 text-sm leading-6 text-[#93b8aa] sm:flex-row sm:items-center sm:justify-between">
-          <span>{content.footnote}</span>
-          <span>{content.currencyNote}</span>
+        <div className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15.5px] text-[#bcd8cc]">
+          {content.addons.map((addon) => (
+            <span key={addon.label}>
+              <b className="text-white">{addon.label}</b> {addon.text}
+            </span>
+          ))}
+          <span className="text-[#93b8aa]">{content.currencyNote}</span>
         </div>
       </div>
     </section>

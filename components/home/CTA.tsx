@@ -8,7 +8,7 @@ export default function CTA({ locale }: { locale: Locale }) {
   const { cta, hero } = siteContent[locale];
 
   return (
-    <section id="contact" className="border-t border-[rgba(110,231,183,0.12)] bg-[#04211a] px-6 py-24 sm:px-8 lg:px-10 lg:py-28">
+    <section id="contact" className="bg-[#04211a] px-6 py-24 sm:px-8 lg:px-10 lg:py-28">
       <Reveal
         direction="up"
         className="relative mx-auto max-w-[1200px] overflow-hidden rounded-3xl border border-[rgba(110,231,183,0.3)] bg-[radial-gradient(circle_at_85%_0%,rgba(16,185,129,0.35),rgba(16,185,129,0.06)_45%,rgba(4,33,26,0)_70%)] px-8 py-14 sm:px-14 sm:py-16"

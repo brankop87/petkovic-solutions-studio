@@ -4,11 +4,27 @@
 
 > **Vidi i [SAJT_CHECKLIST.md](SAJT_CHECKLIST.md)** — bezbednosne ispravke od 2026-09-20 i pravila da se ne ponove.
 
-**Poslednje ažuriranje:** 2026-12-04
+**Poslednje ažuriranje:** 2026-12-19
 **Aktivna grana:** `main` (Faze 4 i 5 merge-ovane i deployovane)
 **Živi sajt (`main` → petkovicsolutions.com):** ✅ **UŽIVO** — redizajn (dvojezično EN/SR, pricing, Playfair) + bezbednosne ispravke + `/sr` SEO (Faza 4) + scroll animacije (Faza 5). Potvrđeno na produkciji.
 
 ---
+
+## 2026-12-19 — Novi izgled početne (grana `redizajn-dec-2026`, NIJE uživo)
+
+Početna je bila jedan tamnozeleni zid, sa istim šablonom u svakoj sekciji i bez ljudi i recenzija. Novi ritam je tamno → svetlo → tamno, a svaka stvar se pojavljuje samo jednom.
+
+- **Hero:** kolaž izmišljenih primer-sajtova (Serenity Spa, Ironside, Juniper) sa natpisom „ovako izgleda tvoj besplatan preview“ i dugmićima za 5 delatnosti. Ispod glavnog dugmeta je Markova Google recenzija (MiniČinke): na SR original, na EN prevod sa oznakom.
+- **Radovi (svetlo):** MiniČinke velik, sa činjenicama i celom recenzijom. Noor i The Cannon su kartice. Ispod je kutija „Trenutno u izradi“ (Ljubav od neba). Ime klijenta ide samo uz njegovu dozvolu; drži se najviše 4–6 nedelja.
+- **Cene:**
+  - US: $700 / **$1,400** (istaknuto) / Premium $3,500.
+  - SR: €400 (+ Google profil ili domen gratis) / **€750** / Premium od €2.000.
+  - Paketi se razlikuju po broju strana, po tome ko piše tekst, po broju krugova izmena (1/2/3) i po roku.
+  - Dodaci: održavanje $49 ili €30 mesečno, AI, posebni zahtevi.
+- **Izbačeno sa početne:** Includes i Trades (komponente obrisane).
+- **Nove slike** (nova imena): `projects/minicinke-2026-12.jpg`, `projects/minicinke-mobile-2026-12.jpg`, `samples/sample-serenity-spa-2026-12.jpg`.
+
+**Status: čeka Brankovo odobrenje pre merge-a u `main`.**
 
 ## 2026-12-04 — Redizajn početne: besplatan preview + pravi radovi
 

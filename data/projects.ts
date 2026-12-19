@@ -2,6 +2,20 @@ import { Locale } from "@/data/i18n";
 
 // Radovi (pocetna i /projekti): samo pravi, zivi sajtovi. Bez tvrdnji o rezultatima dok ih ne
 // dobijemo od klijenta. Marko Prevoznik se ne prikazuje (posao nije registrovan).
+// Prvi rad u listi je "glavni": na pocetnoj ide velik, sa recenzijom.
+export type Review = {
+  // Kratka verzija ide u hero, ispod glavnog dugmeta; cela ide pored rada.
+  short: string;
+  text: string;
+  author: string;
+  // Na EN: "Translated from Serbian" (Google prevod). Na SR prazno, jer je original.
+  note?: string;
+};
+
+// "Trenutno u izradi": ime klijenta SAMO uz njegovu dozvolu. Drzi najvise 4-6 nedelja;
+// kad sajt ode uzivo, prebaci ga u items, a ako zapne, obrisi ga odavde.
+export type InProgress = { name: string; status: string };
+
 export type FeaturedWork = {
   name: string;
   domain: string;
@@ -13,11 +27,19 @@ export type FeaturedWork = {
   summary: string;
   // Samo proverljive cinjenice o sajtu, bez rezultata.
   facts: string[];
+  review?: Review;
 };
 
 export const featuredWork: Record<
   Locale,
-  { eyebrow: string; title: string; aside: string; visit: string; items: FeaturedWork[] }
+  {
+    eyebrow: string;
+    title: string;
+    aside: string;
+    visit: string;
+    items: FeaturedWork[];
+    inProgress: { title: string; aside: string; items: InProgress[] };
+  }
 > = {
   en: {
     eyebrow: "Live work",
@@ -25,6 +47,27 @@ export const featuredWork: Record<
     aside: "Not mockups. Open them and click around.",
     visit: "Visit",
     items: [
+      {
+        name: "MiniČinke",
+        domain: "minicinke.rs",
+        href: "https://minicinke.rs/",
+        image: "/images/projects/minicinke-2026-12.jpg",
+        mobileImage: "/images/projects/minicinke-mobile-2026-12.jpg",
+        kind: "Client site",
+        meta: "Pancake shop · Smederevska Palanka, Serbia",
+        summary: "A family pancake shop. The full menu, delivery and ordering in one place, built for phones first, because that is how people order.",
+        facts: [
+          "Menu with prices: sweet, savory, premium and mini",
+          "Delivery zones and free delivery threshold",
+          "Their 4.9★ Google rating shown up front",
+        ],
+        review: {
+          short: "Highly recommended! They did a perfect job on my website, quickly and professionally.",
+          text: "Highly recommended! They did a perfect job on my website, quickly and professionally. Easy communication and agreement. In a word, more than satisfied!",
+          author: "Marko Radovanović, MiniČinke",
+          note: "Google review, translated from Serbian",
+        },
+      },
       {
         name: "Noor Beauty Center",
         domain: "noorbeauty.rs",
@@ -57,6 +100,11 @@ export const featuredWork: Record<
         ],
       },
     ],
+    inProgress: {
+      title: "In progress",
+      aside: "These join the list above as soon as they go live.",
+      items: [{ name: "Ljubav od neba", status: "Final stage · launching soon" }],
+    },
   },
   sr: {
     eyebrow: "Radovi uživo",
@@ -64,6 +112,27 @@ export const featuredWork: Record<
     aside: "Nisu makete. Otvori ih i klikni okolo.",
     visit: "Otvori",
     items: [
+      {
+        name: "MiniČinke",
+        domain: "minicinke.rs",
+        href: "https://minicinke.rs/",
+        image: "/images/projects/minicinke-2026-12.jpg",
+        mobileImage: "/images/projects/minicinke-mobile-2026-12.jpg",
+        kind: "Sajt za klijenta",
+        meta: "Palačinkarnica · Smederevska Palanka",
+        summary: "Porodična palačinkarnica. Ceo meni, dostava i poručivanje na jednom mestu, napravljeno pre svega za telefon, jer tako ljudi i poručuju.",
+        facts: [
+          "Meni sa cenama: slatke, slane, premium i mini palačinke",
+          "Zone dostave i besplatna dostava od 1.500 din",
+          "Njihova ocena istaknuta: 4,9★ na Google-u",
+        ],
+        review: {
+          short: "Svaka preporuka! Sajt su mi odradili perfektno, brzo i profesionalno.",
+          text: "Svaka preporuka! Sajt su mi odradili perfektno, brzo i profesionalno. Laka komunikacija i dogovor. Jednom rečju, prezadovoljan!",
+          author: "Marko Radovanović, MiniČinke",
+          note: "Recenzija na Google-u",
+        },
+      },
       {
         name: "Noor Beauty Center",
         domain: "noorbeauty.rs",
@@ -96,5 +165,10 @@ export const featuredWork: Record<
         ],
       },
     ],
+    inProgress: {
+      title: "Trenutno u izradi",
+      aside: "Čim odu uživo, pridružuju se radovima iznad.",
+      items: [{ name: "Ljubav od neba", status: "Završna faza · uskoro uživo" }],
+    },
   },
 };

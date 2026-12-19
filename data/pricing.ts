@@ -1,10 +1,15 @@
 import { Locale } from "@/data/i18n";
 
+// Tri paketa: srednji je istaknut, a skupi Premium je "sidro" koje srednji cini razumnim.
+// Paketi se razlikuju po onome sto mi stvarno trosi vreme: broj strana, ko pise tekst,
+// krugovi izmena i rok. US: nikad ispod $700. SR: nikad ispod €400.
 export type PricingTier = {
   name: string;
   price: string;
   note?: string;
   tagline: string;
+  // Poklon uz paket (SR landing: Google profil ili domen).
+  gift?: string;
   features: string[];
   highlight?: boolean;
   badge?: string;
@@ -16,7 +21,8 @@ type PricingContent = {
   description: string;
   currencyNote: string;
   tiers: PricingTier[];
-  footnote: string;
+  // Red ispod paketa: odrzavanje, AI, posebni zahtevi.
+  addons: { label: string; text: string }[];
   cta: { label: string; href: string };
 };
 
@@ -31,93 +37,113 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "One-page site",
         price: "$700",
-        note: "One-time payment",
+        note: "One-time · ready in 7 days",
         tagline: "Everything most local shops need, on one fast page.",
         features: [
-          "Services and prices, reviews and photos",
+          "Services, prices, hours and reviews",
           "Call, map and booking button",
-          "Built for phones, Google-ready basics",
           "Domain and hosting set up in your name",
+          "You send the text, we polish it",
+          "1 round of revisions",
+          "30 days of small fixes after launch",
+        ],
+      },
+      {
+        name: "Business website",
+        price: "from $1,400",
+        note: "One-time · ready in 14 days",
+        tagline: "More room for your services, photos and details.",
+        features: [
+          "Up to 5 pages: services, about, gallery, contact",
+          "Quote or booking form",
+          "Google Business Profile set up",
+          "You send the text, we polish it",
+          "2 rounds of revisions",
+          "30 days of small fixes after launch",
         ],
         highlight: true,
         badge: "Most popular",
       },
       {
-        name: "Business website",
-        price: "from $1,400",
-        note: "One-time payment",
-        tagline: "For businesses that need more room and more detail.",
+        name: "Premium",
+        price: "from $3,500",
+        note: "One-time · timeline agreed upfront",
+        tagline: "Done for you, start to finish.",
         features: [
-          "Up to 5 pages",
-          "Separate pages for services, gallery, about and contact",
-          "Quote or booking form",
-          "Everything in the one-page site",
-        ],
-      },
-      {
-        name: "Care plan",
-        price: "$49/mo",
-        note: "Optional, after launch",
-        tagline: "Hosting, small updates and help when you need it.",
-        features: [
-          "Hosting and security updates",
-          "Text and photo changes",
-          "New prices, hours and services",
-          "Help by email",
+          "As many pages as your business needs",
+          "Online booking or ordering",
+          "We write all the copy",
+          "Google Business Profile set up",
+          "3 rounds of revisions",
+          "3 months of the care plan included",
         ],
       },
     ],
-    footnote: "Need online booking, a chatbot or something custom? We quote it separately, before any work starts.",
+    addons: [
+      { label: "Care plan", text: "$49/mo, optional" },
+      { label: "AI chatbot", text: "quoted upfront" },
+      { label: "Something custom?", text: "Price agreed before we start" },
+    ],
     cta: { label: "Get my free preview", href: "/kontakt?tema=preview" },
   },
 
   sr: {
     eyebrow: "Cene",
-    title: "Jasne polazne cene, bez iznenađenja na računu.",
+    title: "Jasne cene, bez iznenađenja.",
     description:
-      "Prvo vidiš besplatan preview. Konačnu cenu dogovaramo pre nego što bilo šta odobriš, a ovo su poštene polazne cene da znaš okvir.",
-    currencyNote: "Cene u evrima. Konačna cena zavisi od obima.",
+      "Prvo vidiš besplatan preview. Konačnu cenu dogovaramo pre nego što bilo šta odobriš.",
+    currencyNote: "Cene u evrima.",
     tiers: [
       {
         name: "Landing stranica",
         price: "od €400",
-        tagline: "Jedna fokusirana strana koja pretvara interesovanje u upite.",
+        note: "Jednokratno · gotovo za 7 dana",
+        tagline: "Jedna fokusirana strana za poziv ili upit.",
+        gift: "Uz to gratis: sređen Google profil, ili domen ako profil već imaš",
         features: [
-          "Jedna landing strana po meri",
-          "Jasna struktura poziva na akciju",
-          "Kontakt / upit forma",
-          "Mobile-first izrada",
+          "Jedna strana: usluge, cene, radno vreme",
+          "Poziv i mapa jednim dodirom",
+          "Ti daš tekst, mi ga sredimo",
+          "1 krug izmena",
+          "30 dana sitnih ispravki posle objave",
         ],
       },
       {
         name: "Sajt za biznis",
-        price: "od €900",
-        note: "Tipični projekti padnu €1.100-1.500 sa obimom.",
-        tagline: "Kompletan sajt koji gradi poverenje, za uslužne biznise.",
+        price: "od €750",
+        note: "Jednokratno · gotovo za 14 dana",
+        tagline: "Više prostora za usluge, slike i detalje.",
         features: [
-          "5-7 strana po meri",
-          "Početna, usluge, o nama, kontakt",
-          "Struktura fokusirana na konverziju",
-          "Mobile-first + osnovni SEO",
+          "Do 5 strana: usluge, o nama, galerija, kontakt",
+          "Forma za upit",
+          "Sređen Google profil",
+          "Ti daš tekst, mi ga sredimo",
+          "2 kruga izmena",
+          "30 dana sitnih ispravki posle objave",
         ],
         highlight: true,
         badge: "Najpopularnije",
       },
       {
-        name: "AI dodatak",
-        price: "od €250",
-        note: "Od €500 kao samostalna izrada.",
-        tagline: "Chatbot i prikupljanje upita koji rade dok spavaš.",
+        name: "Premium",
+        price: "od €2.000",
+        note: "Jednokratno · rok po dogovoru",
+        tagline: "Sve završavamo mi, od početka do kraja.",
         features: [
-          "Chatbot za česta pitanja / podršku",
-          "Tok za prikupljanje upita",
-          "Obučen za tvoj biznis",
-          "Dodaje se uz bilo koju izradu",
+          "Strana koliko posao traži",
+          "Online zakazivanje ili poručivanje",
+          "Mi pišemo sve tekstove",
+          "Sređen Google profil",
+          "3 kruga izmena",
+          "3 meseca održavanja gratis",
         ],
       },
     ],
-    footnote:
-      "Konačna cena zavisi od obima. Opciono održavanje - izmene i hosting - od €30/mes.",
+    addons: [
+      { label: "Održavanje", text: "€30 mesečno, opciono" },
+      { label: "AI dodatak", text: "od €250" },
+      { label: "Nešto posebno?", text: "Cena pre početka rada" },
+    ],
     cta: { label: "Želim besplatan preview", href: "/kontakt?tema=preview" },
   },
 };

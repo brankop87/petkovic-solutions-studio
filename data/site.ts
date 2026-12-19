@@ -14,6 +14,9 @@ export const bookingUrl = rawBookingUrl.startsWith("https://") ? rawBookingUrl :
 // Kontakt strana u verziji za besplatan preview (dugmad na pocetnoj i u meniju).
 export const previewContactPath = "/kontakt?tema=preview";
 
+// Primer-sajtovi zive na demo poddomenu (noindex), nikad u public/ glavnog sajta.
+export const sampleHost = "https://demo.petkovicsolutions.com";
+
 type SiteContent = {
   hero: {
     titleTop: string;
@@ -22,22 +25,15 @@ type SiteContent = {
     primaryCta: string;
     secondaryCta: string;
     checks: string[];
+    // Natpis ispod kolaza primer-sajtova desno u hero-u.
+    collageTag: string;
   };
-  // Sta svaki sajt ima (sekcija #services na pocetnoj).
-  includes: {
-    eyebrow: string;
-    title: string;
-    aside: string;
-    items: { title: string; body: string }[];
-  };
-  // Sta sajt radi za svaku nisu iz hero-a.
+  // Svetla traka odmah ispod hero-a: kratki dokazi.
+  proof: string[];
+  // Dugmici ispod kolaza: po jedan izmisljen primer-sajt za svaku vrstu posla.
   trades: {
-    eyebrow: string;
-    title: string;
-    aside: string;
-    sampleLink: string;
-    sampleTag: string;
-    items: { name: string; points: string[]; sample: { slug: string; name: string } }[];
+    label: string;
+    items: { name: string; href: string }[];
   };
   faq: {
     eyebrow: string;
@@ -50,6 +46,7 @@ type SiteContent = {
     titleBottom: string;
     aside: string;
     steps: { title: string; body: string }[];
+    // Traka sa obecanjem i dugmetom (koristi je strana /projekti).
     promise: string;
     cta: string;
   };
@@ -72,49 +69,17 @@ export const siteContent: Record<Locale, SiteContent> = {
       primaryCta: "Get my free preview",
       secondaryCta: "See examples",
       checks: ["No upfront payment", "Fixed price, agreed first", "You own the site"],
+      collageTag: "This is what your free preview looks like",
     },
-    includes: {
-      eyebrow: "What you get",
-      title: "Everything a local business site needs. Nothing it doesn't.",
-      aside: "Every site we build comes with these, including the free preview.",
-      items: [
-        { title: "Built for phones first", body: "Most customers find you on their phone, so that is where we start." },
-        { title: "Call and directions in one tap", body: "A call button and a map, so nobody has to copy your number." },
-        { title: "A clear way to book or ask", body: "Your booking link, WhatsApp, or a short quote form. Whatever you already use." },
-        { title: "Your services and prices", body: "Listed clearly, so people know what to expect before they call." },
-        { title: "Your reviews, up front", body: "Your real Google reviews, shown where people decide." },
-        { title: "Google-ready basics", body: "Fast pages and the right titles, so Google knows what you do and where." },
-        { title: "Domain and hosting set up", body: "Registered in your name, secure (https), and pointed at your new site." },
-        { title: "Yours to keep", body: "You own the domain and the site. No lock-in." },
-      ],
-    },
+    proof: ["Real sites, live now", "Free preview before you pay", "Fixed price, agreed first", "You own the site and domain"],
     trades: {
-      eyebrow: "Built for your trade",
-      title: "We know what your customers look for.",
-      aside: "One sample site for each trade. The businesses are made up, the design is real. Yours gets built the same way, with your name, prices and photos.",
-      sampleLink: "Open sample site",
-      sampleTag: "Sample",
+      label: "Sample sites:",
       items: [
-        {
-          name: "Barbershops",
-          sample: { slug: "barbershop", name: "Ironside Barber Co." },
-          points: ["Book online or call in one tap", "Price list for cuts, fades and shaves", "Your Instagram work as a gallery"],
-        },
-        {
-          name: "Hair & nail salons",
-          sample: { slug: "salon", name: "Juniper Hair Studio" },
-          points: ["Services with prices and duration", "Booking through the app you already use", "Before and after photos"],
-        },
-        {
-          name: "Cleaning services",
-          sample: { slug: "cleaning", name: "BrightNest Cleaning" },
-          points: ["Quote request form", "Areas you cover and what is included", "Reviews from homes and offices"],
-        },
-        {
-          name: "Auto shops",
-          sample: { slug: "auto-repair", name: "Torque & Tread Auto" },
-          points: ["Services and opening hours at a glance", "Call and get directions in one tap", "Your Google reviews up front"],
-        },
+        { name: "Barbershops", href: `${sampleHost}/samples/barbershop` },
+        { name: "Salons", href: `${sampleHost}/samples/salon` },
+        { name: "Spa & wellness", href: `${sampleHost}/serenity-spa` },
+        { name: "Cleaning", href: `${sampleHost}/samples/cleaning` },
+        { name: "Auto shops", href: `${sampleHost}/samples/auto-repair` },
       ],
     },
     faq: {
@@ -131,7 +96,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         },
         {
           q: "How much does it cost if I say yes?",
-          a: "A one-page site is $700, paid once. Bigger sites start at $1,400. The price is fixed before you approve anything, so there are no surprises.",
+          a: "A one-page site is $700, paid once. Bigger sites start at $1,400, and fully done-for-you Premium sites at $3,500. The price is fixed before you approve anything, so there are no surprises.",
         },
         {
           q: "What do you need from me?",
@@ -188,49 +153,17 @@ export const siteContent: Record<Locale, SiteContent> = {
       primaryCta: "Želim besplatan preview",
       secondaryCta: "Pogledaj primere",
       checks: ["Bez plaćanja unapred", "Cena dogovorena unapred", "Sajt je tvoj"],
+      collageTag: "Ovako izgleda tvoj besplatan preview",
     },
-    includes: {
-      eyebrow: "Šta dobijaš",
-      title: "Sve što sajtu lokalnog biznisa treba. Ništa što mu ne treba.",
-      aside: "Ovo ima svaki sajt koji pravimo, pa i besplatan preview.",
-      items: [
-        { title: "Prvo za telefon", body: "Većina mušterija te traži sa telefona, pa odatle i počinjemo." },
-        { title: "Poziv i put jednim dodirom", body: "Dugme za poziv i mapa, da niko ne mora da prepisuje tvoj broj." },
-        { title: "Jasan način za zakazivanje", body: "Tvoj link za zakazivanje, WhatsApp ili kratka forma za upit. Šta god već koristiš." },
-        { title: "Usluge i cene", body: "Jasno navedene, da ljudi znaju šta ih čeka pre nego što pozovu." },
-        { title: "Recenzije na vidnom mestu", body: "Tvoje prave Google recenzije, tamo gde ljudi odlučuju." },
-        { title: "Spremno za Google", body: "Brze strane i pravi naslovi, da Google zna čime se baviš i gde." },
-        { title: "Domen i hosting podešeni", body: "Na tvoje ime, sigurno (https) i povezano sa novim sajtom." },
-        { title: "Sajt je tvoj", body: "Domen i sajt su tvoji. Nisi vezan za nas." },
-      ],
-    },
+    proof: ["Pravi sajtovi, uživo", "Preview pre plaćanja", "Cena dogovorena unapred", "Sajt i domen su tvoji"],
     trades: {
-      eyebrow: "Za tvoju vrstu posla",
-      title: "Znamo šta tvoje mušterije traže.",
-      aside: "Po jedan primer-sajt za svaku vrstu posla. Firme su izmišljene, dizajn je pravi. Tvoj pravimo isto, sa tvojim imenom, cenama i slikama.",
-      sampleLink: "Otvori primer",
-      sampleTag: "Primer",
+      label: "Primeri:",
       items: [
-        {
-          name: "Berbernice",
-          sample: { slug: "barbershop", name: "Ironside Barber Co." },
-          points: ["Zakazivanje online ili poziv jednim dodirom", "Cenovnik šišanja, fejda i brijanja", "Tvoji radovi sa Instagrama kao galerija"],
-        },
-        {
-          name: "Frizerski i nail saloni",
-          sample: { slug: "salon", name: "Juniper Hair Studio" },
-          points: ["Usluge sa cenom i trajanjem", "Zakazivanje kroz aplikaciju koju već koristiš", "Slike pre i posle"],
-        },
-        {
-          name: "Servisi za čišćenje",
-          sample: { slug: "cleaning", name: "BrightNest Cleaning" },
-          points: ["Forma za upit i procenu", "Delovi grada koje pokrivaš i šta je uključeno", "Recenzije iz stanova i kancelarija"],
-        },
-        {
-          name: "Auto-servisi",
-          sample: { slug: "auto-repair", name: "Torque & Tread Auto" },
-          points: ["Usluge i radno vreme na prvi pogled", "Poziv i put do servisa jednim dodirom", "Tvoje Google recenzije na vidnom mestu"],
-        },
+        { name: "Berbernice", href: `${sampleHost}/samples/barbershop` },
+        { name: "Saloni", href: `${sampleHost}/samples/salon` },
+        { name: "Spa i wellness", href: `${sampleHost}/serenity-spa` },
+        { name: "Čišćenje", href: `${sampleHost}/samples/cleaning` },
+        { name: "Auto-servisi", href: `${sampleHost}/samples/auto-repair` },
       ],
     },
     faq: {
@@ -247,7 +180,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         },
         {
           q: "Koliko košta ako kažem da?",
-          a: "Cenu dogovaramo unapred, pre nego što bilo šta odobriš, pa nema iznenađenja. Polazne cene su iznad.",
+          a: "Landing stranica je od €400, sajt za biznis od €750, a Premium od €2.000. Cenu dogovaramo unapred, pre nego što bilo šta odobriš, pa nema iznenađenja.",
         },
         {
           q: "Šta vam treba od mene?",
