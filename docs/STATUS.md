@@ -4,11 +4,26 @@
 
 > **Vidi i [SAJT_CHECKLIST.md](SAJT_CHECKLIST.md)** — bezbednosne ispravke od 2026-09-20 i pravila da se ne ponove.
 
-**Poslednje ažuriranje:** 2026-12-19
+**Poslednje ažuriranje:** 2026-12-21
 **Aktivna grana:** `main` (Faze 4 i 5 merge-ovane i deployovane)
 **Živi sajt (`main` → petkovicsolutions.com):** ✅ **UŽIVO** — redizajn (dvojezično EN/SR, pricing, Playfair) + bezbednosne ispravke + `/sr` SEO (Faza 4) + scroll animacije (Faza 5). Potvrđeno na produkciji.
 
 ---
+
+## 2026-12-21 — Cenovnik V1 i besplatna procena umesto preview-a
+
+Izvor: `Petkovic OPS/Cenovnik-V1-za-sajt.md` (isti brojevi kao OPS `/ponude/opcije`). Cene se ne menjaju narednih 10–15 prodajnih razgovora.
+
+- **Paketi:** Starter / **Business** (istaknut) / Premium (projekat po meri, „od“).
+  - SR: od 400 € (bonus: osnovno podešavanje Google Business profila) / od 750 € / od 2.000 €.
+  - US: from $700 / from $1,400 / from $3,500.
+  - Rok: 5 radnih dana / 7–10 radnih dana / prema obimu. Rok počinje kad stigne materijal i kad je projekat potvrđen.
+- **Ispod kartica:** održavanje od 30 €/mes (US od $80/mo), AI automatizacija od 250 € / $599, posebni projekti. AI i SMS mesečni iznosi NE idu na sajt dok nisu potvrđeni.
+- **Sitna slova:** domen, hosting i pisanje tekstova nisu uključeni u Starter i Business. Ne obećavamo besplatan domen ni hosting.
+- **Ponuda:** uklonjeno obećanje „besplatan preview, plaćaš samo ako ti se dopadne“. Uslovi su 50% avans, ostatak pri objavi. Sva dugmad: „Zatraži besplatnu procenu“ / „Get a free estimate“ → `/kontakt` (`estimateContactPath`). Stari linkovi `?tema=preview` padaju na istu verziju.
+- **Usklađeno:** hero, ProofStrip, Kako radimo, FAQ (cena, plaćanje, rok, šta nije uključeno), CTA, meni, footer, kontakt (umesto starog audita), O nama, uvod na Radovima, chat (budžeti = paketi), OG slike za deljenje.
+
+**Status: na grani `cenovnik-v1`, čeka Brankovo odobrenje.**
 
 ## 2026-12-19 — Novi izgled početne
 

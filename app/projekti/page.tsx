@@ -4,7 +4,7 @@ import { getLocale } from "@/lib/locale-server";
 import { metaFor } from "@/lib/i18n-meta";
 import { localePath } from "@/data/i18n";
 import { pages } from "@/data/pages";
-import { previewContactPath, siteContent } from "@/data/site";
+import { estimateContactPath, siteContent } from "@/data/site";
 import WorkCards from "@/components/work/WorkCards";
 import { CheckIcon } from "@/components/home/Hero";
 
@@ -43,7 +43,7 @@ export default async function ProjectsPage() {
             {howItWorks.promise}
           </div>
           <Link
-            href={localePath(previewContactPath, locale)}
+            href={localePath(estimateContactPath, locale)}
             className="rounded-lg bg-white px-[26px] py-[15px] text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
           >
             {howItWorks.cta}

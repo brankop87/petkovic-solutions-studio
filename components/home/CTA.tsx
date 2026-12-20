@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
-import { previewContactPath, siteContent } from "@/data/site";
+import { estimateContactPath, siteContent } from "@/data/site";
 import Reveal from "@/components/motion/Reveal";
 import { CheckIcon } from "@/components/home/Hero";
 
@@ -23,7 +23,7 @@ export default function CTA({ locale }: { locale: Locale }) {
 
         <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
           <Link
-            href={localePath(previewContactPath, locale)}
+            href={localePath(estimateContactPath, locale)}
             className="rounded-lg bg-white px-7 py-4 text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
           >
             {cta.primaryCta}

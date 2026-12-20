@@ -181,6 +181,6 @@ export const giveaway = {
   cta: {
     title: "Hoćeš i ti ovakav sajt?",
     workLabel: "Pogledaj radove",
-    previewLabel: "Želim besplatan preview",
+    previewLabel: "Zatraži besplatnu procenu",
   },
 };

@@ -1,14 +1,16 @@
 import { Locale } from "@/data/i18n";
 
-// Tri paketa: srednji je istaknut, a skupi Premium je "sidro" koje srednji cini razumnim.
-// Paketi se razlikuju po onome sto mi stvarno trosi vreme: broj strana, ko pise tekst,
-// krugovi izmena i rok (rok tece od kad stigne materijal klijenta). US: nikad ispod $700. SR: nikad ispod €400.
+// Cenovnik V1 (21. dec 2026), izvor: Petkovic OPS/Cenovnik-V1-za-sajt.md i OPS /ponude/opcije.
+// Sajt mora da prikazuje ISTE brojeve kao OPS. Cene se ne menjaju narednih 10-15 prodajnih razgovora.
+// Starter / Business / Premium: srednji (Business) je istaknut, Premium je projekat po meri ("od").
+// Ne obecavati besplatan domen ni hosting. Na sajtu od mesecnih iznosa ide samo odrzavanje
+// (AI i SMS mesecno jos nisu potvrdjeni). US: nikad ispod $700. SR: nikad ispod 400 €.
 export type PricingTier = {
   name: string;
   price: string;
   note?: string;
   tagline: string;
-  // Poklon uz paket (SR landing: Google profil ili domen).
+  // Bonus uz paket (Starter: osnovno podesavanje Google Business profila).
   gift?: string;
   features: string[];
   highlight?: boolean;
@@ -19,47 +21,56 @@ type PricingContent = {
   eyebrow: string;
   title: string;
   description: string;
-  currencyNote: string;
   tiers: PricingTier[];
-  // Red ispod paketa: odrzavanje, AI, posebni zahtevi.
-  addons: { label: string; text: string }[];
+  // Ispod kartica: dodatne i mesecne usluge, kratko.
+  addonsLabel: string;
+  addons: string[];
+  // Sitna slova na dnu: sta nije ukljuceno + jednokratne cene / rok.
+  notes: string[];
   cta: { label: string; href: string };
 };
 
 export const pricing: Record<Locale, PricingContent> = {
   en: {
     eyebrow: "Pricing",
-    title: "One fixed price. Paid only if you love it.",
+    title: "Clear pricing. No unpleasant surprises.",
     description:
-      "You see the free preview first. If you want it, you pay one fixed price, agreed before you approve anything. No deposits, no surprise invoices.",
-    currencyNote: "Prices in USD. Timelines start once we have your text and photos.",
+      "From a simple online presence to a complete digital solution. Choose the level that fits your business.",
     tiers: [
       {
-        name: "One-page site",
-        price: "$700",
-        note: "One-time · ready in 5 days",
-        tagline: "Everything most local shops need, on one fast page.",
+        name: "Starter",
+        price: "from $700",
+        note: "One-time · 5 business days",
+        tagline: "For small businesses that need a professional online presence.",
+        gift: "Bonus: basic Google Business Profile setup",
         features: [
-          "Services, prices, hours and reviews",
-          "Call, map and booking button",
-          "Domain and hosting set up in your name",
-          "You send the text, we polish it",
+          "One focused page",
+          "Your services and business, clearly presented",
+          "Contact form and click-to-call",
+          "Google Maps integration",
+          "Mobile-first design",
+          "SEO basics",
+          "Connected to your domain",
           "1 round of revisions",
-          "30 days of small fixes after launch",
+          "30 days of small fixes",
         ],
       },
       {
-        name: "Business website",
+        name: "Business",
         price: "from $1,400",
-        note: "One-time · ready in 7 days",
-        tagline: "More room for your services, photos and details.",
+        note: "One-time · 7–10 business days",
+        tagline: "For companies that want a complete presentation and room for all their services.",
         features: [
-          "Up to 5 pages: services, about, gallery, contact",
-          "Quote or booking form",
-          "Google Business Profile set up",
-          "You send the text, we polish it",
+          "Up to 5–6 pages",
+          "Professional design",
+          "Services, about and contact pages",
+          "Contact form with instant auto-reply",
+          "Google Business Profile",
+          "Google Maps integration",
+          "SEO basics and Search Console",
+          "Mobile-first design",
           "2 rounds of revisions",
-          "30 days of small fixes after launch",
+          "30 days of small fixes",
         ],
         highlight: true,
         badge: "Most popular",
@@ -67,83 +78,98 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Premium",
         price: "from $3,500",
-        note: "One-time · timeline agreed upfront",
-        tagline: "Done for you, start to finish.",
+        note: "Custom project · timeline based on scope",
+        tagline: "A complete digital solution built around the way your business works.",
         features: [
-          "As many pages as your business needs",
+          "Custom structure and design",
+          "Full copywriting",
           "Online booking or ordering",
-          "We write all the copy",
-          "Google Business Profile set up",
+          "CMS and content management",
+          "Advanced integrations",
+          "Google and SEO setup",
+          "Multilingual support as agreed",
           "3 rounds of revisions",
-          "3 months of the care plan included",
+          "3 months of basic maintenance",
         ],
       },
     ],
-    addons: [
-      { label: "Care plan", text: "$49/mo, optional" },
-      { label: "AI chatbot", text: "quoted upfront" },
-      { label: "Something custom?", text: "Price agreed before we start" },
+    addonsLabel: "Need something more? Every project can be extended.",
+    addons: ["Care plans from $80/mo", "AI automation from $599", "Custom projects: individual quote"],
+    notes: [
+      "Domain, hosting and copywriting are not included in Starter and Business and are charged separately.",
+      "Prices in USD. All prices are one-time unless stated otherwise. Delivery time starts once we receive the required materials and the project is confirmed.",
     ],
-    cta: { label: "Get my free preview", href: "/kontakt?tema=preview" },
+    cta: { label: "Get a free estimate", href: "/kontakt" },
   },
 
   sr: {
     eyebrow: "Cene",
-    title: "Jasne cene, bez iznenađenja.",
+    title: "Jasne cene. Bez neprijatnih iznenađenja.",
     description:
-      "Prvo vidiš besplatan preview. Konačnu cenu dogovaramo pre nego što bilo šta odobriš.",
-    currencyNote: "Cene u evrima. Rok teče od kad dobijemo tvoje tekstove i slike.",
+      "Od jednostavne prezentacije do kompletnog digitalnog rešenja. Izaberi nivo koji odgovara tvom poslu.",
     tiers: [
       {
-        name: "Landing stranica",
-        price: "od €400",
-        note: "Jednokratno · gotovo za 5 dana",
-        tagline: "Jedna fokusirana strana za poziv ili upit.",
-        gift: "Uz to gratis: sređen Google profil, ili domen ako profil već imaš",
+        name: "Starter",
+        price: "od 400 €",
+        note: "Jednokratno · 5 radnih dana",
+        tagline: "Za male biznise kojima treba profesionalno prisustvo na internetu.",
+        gift: "Bonus: osnovno podešavanje Google Business profila",
         features: [
-          "Jedna strana: usluge, cene, radno vreme",
-          "Poziv i mapa jednim dodirom",
-          "Ti daš tekst, mi ga sredimo",
+          "Jedna fokusirana stranica",
+          "Predstavljanje usluga i poslovanja",
+          "Kontakt forma i dugme za poziv",
+          "Google Maps integracija",
+          "Mobilna optimizacija",
+          "Osnovni SEO",
+          "Povezivanje domena",
           "1 krug izmena",
-          "30 dana sitnih ispravki posle objave",
+          "30 dana sitnih ispravki",
         ],
       },
       {
-        name: "Sajt za biznis",
-        price: "od €750",
-        note: "Jednokratno · gotovo za 7 dana",
-        tagline: "Više prostora za usluge, slike i detalje.",
+        name: "Business",
+        price: "od 750 €",
+        note: "Jednokratno · 7–10 radnih dana",
+        tagline: "Za firme koje žele kompletnu prezentaciju i više prostora za svoje usluge.",
         features: [
-          "Do 5 strana: usluge, o nama, galerija, kontakt",
-          "Forma za upit",
-          "Sređen Google profil",
-          "Ti daš tekst, mi ga sredimo",
+          "Do 5–6 stranica",
+          "Profesionalni dizajn",
+          "Stranice usluga, o nama i kontakt",
+          "Kontakt forma sa automatskim odgovorom",
+          "Google Business profil",
+          "Google Maps integracija",
+          "Osnovni SEO i Search Console",
+          "Mobilna optimizacija",
           "2 kruga izmena",
-          "30 dana sitnih ispravki posle objave",
+          "30 dana sitnih ispravki",
         ],
         highlight: true,
         badge: "Najpopularnije",
       },
       {
         name: "Premium",
-        price: "od €2.000",
-        note: "Jednokratno · rok po dogovoru",
-        tagline: "Sve završavamo mi, od početka do kraja.",
+        price: "od 2.000 €",
+        note: "Projekat po meri · rok prema obimu",
+        tagline: "Kompletno digitalno rešenje, prilagođeno načinu na koji tvoj biznis posluje.",
         features: [
-          "Strana koliko posao traži",
+          "Struktura i dizajn po meri",
+          "Kompletno pisanje sadržaja",
           "Online zakazivanje ili poručivanje",
-          "Mi pišemo sve tekstove",
-          "Sređen Google profil",
+          "CMS i upravljanje sadržajem",
+          "Napredne integracije",
+          "Google i SEO podešavanje",
+          "Višejezična podrška prema dogovoru",
           "3 kruga izmena",
-          "3 meseca održavanja gratis",
+          "3 meseca osnovnog održavanja",
         ],
       },
     ],
-    addons: [
-      { label: "Održavanje", text: "€30 mesečno, opciono" },
-      { label: "AI dodatak", text: "od €250" },
-      { label: "Nešto posebno?", text: "Cena pre početka rada" },
+    addonsLabel: "Treba ti nešto više? Svaki projekat može da se proširi.",
+    addons: ["Održavanje od 30 €/mes", "AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
+    notes: [
+      "Domen, hosting i pisanje tekstova nisu uključeni u Starter i Business i naplaćuju se posebno.",
+      "Sve cene su jednokratne, osim kada je drugačije naznačeno. Rok izrade počinje nakon dostavljanja potrebnih materijala i potvrde projekta.",
     ],
-    cta: { label: "Želim besplatan preview", href: "/kontakt?tema=preview" },
+    cta: { label: "Zatraži besplatnu procenu", href: "/kontakt" },
   },
 };

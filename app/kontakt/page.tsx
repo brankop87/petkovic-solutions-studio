@@ -18,14 +18,9 @@ type ContactPageProps = {
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const locale = await getLocale();
   const params = (await searchParams) ?? {};
-  // ?tema=ponuda (npr. dugme na giveaway strani): ista forma i isti mejl,
-  // samo tekst za nekoga ko tek trazi sajt umesto pregleda postojeceg.
-  const variant =
-    params.tema === "ponuda"
-      ? pages[locale].contactQuote
-      : params.tema === "preview"
-        ? pages[locale].contactPreview
-        : null;
+  // Podrazumevano: besplatna procena (Cenovnik V1). ?tema=ponuda (giveaway) ima svoj tekst.
+  // Stari linkovi sa ?tema=preview namerno padaju na podrazumevanu verziju.
+  const variant = params.tema === "ponuda" ? pages[locale].contactQuote : null;
   const t = variant ? { ...pages[locale].contact, ...variant } : pages[locale].contact;
 
   return (

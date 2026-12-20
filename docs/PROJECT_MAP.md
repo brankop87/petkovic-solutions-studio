@@ -58,11 +58,11 @@ components/
   ChatbotWidget.tsx       plutajući chat (desno dole)
 
 data/  (sav tekst je Record<Locale, ...> — EN + SR)
-  site.ts     hero, includes (šta dobijaš), trades (4 niše), howItWorks, faq, cta; previewContactPath; brand/contact/siteUrl
+  site.ts     hero, includes (šta dobijaš), trades (4 niše), howItWorks, faq, cta; estimateContactPath; brand/contact/siteUrl
   projects.ts featuredWork: samo pravi, živi radovi (početna + /projekti)
   giveaway.ts tekst giveaway strane (SR)
   services.ts 3 usluge + servicesLabels
-  pricing.ts  dva pojasa: EN (USD) / SR (EUR)
+  pricing.ts  Cenovnik V1: Starter / Business / Premium, EN (USD) / SR (EUR), dodaci + sitna slova
   pages.ts    tekst podstranica (onama/usluge/projekti/kontakt)
   chatbot.ts  tok chatbota (budžeti $ / €)
   i18n.ts     Locale tip, nav, ui stringovi, localePath()
@@ -76,9 +76,9 @@ lib/
 
 ## HOMEPAGE STRUCTURE
 `app/page.tsx` čita `getLocale()` i renderuje sa `locale` propom:
-1. Hero, tamno: besplatan preview, Markova recenzija ispod dugmeta, kolaž IZMIŠLJENIH primer-sajtova (Serenity Spa napred, berbernica i salon iza) i dugmići za delatnosti ka `demo.petkovicsolutions.com` (`siteContent.trades`) → 2. ProofStrip, svetla traka (`siteContent.proof`) → 3. ProjectsPreview `#work`, svetlo: prvi rad iz `data/projects.ts` velik sa recenzijom (MiniČinke), ostali kao kartice, plus kutija "Trenutno u izradi" (`inProgress`) → 4. HowItWorks `#how`, svetlo → 5. Pricing `#pricing`, tamno: 3 paketa, srednji beo i izdignut, red dodataka → 6. Faq `#faq`, svetlo → 7. CTA, tamno. Pravilo: svaka stvar se pojavljuje samo jednom (primeri gore, pravi radovi u sredini).
+1. Hero, tamno: besplatna procena (cena unapred), Markova recenzija ispod dugmeta, kolaž IZMIŠLJENIH primer-sajtova (Serenity Spa napred, berbernica i salon iza) i dugmići za delatnosti ka `demo.petkovicsolutions.com` (`siteContent.trades`) → 2. ProofStrip, svetla traka (`siteContent.proof`) → 3. ProjectsPreview `#work`, svetlo: prvi rad iz `data/projects.ts` velik sa recenzijom (MiniČinke), ostali kao kartice, plus kutija "Trenutno u izradi" (`inProgress`) → 4. HowItWorks `#how`, svetlo → 5. Pricing `#pricing`, tamno: 3 paketa, srednji beo i izdignut, red dodataka → 6. Faq `#faq`, svetlo → 7. CTA, tamno. Pravilo: svaka stvar se pojavljuje samo jednom (primeri gore, pravi radovi u sredini).
 
-Sva glavna dugmad vode na `/kontakt?tema=preview` (`previewContactPath`), koji ima svoj naslov i tekst dugmeta.
+Sva glavna dugmad vode na `/kontakt` (`estimateContactPath`): podrazumevana verzija je „besplatna procena“. `?tema=ponuda` (giveaway) ima svoj tekst; stari `?tema=preview` pada na podrazumevanu.
 
 `SiteChrome` dodaje Navbar + Footer + ChatbotWidget na sve rute.
 
@@ -104,9 +104,9 @@ Slike: `public/images/projects/*.jpg`, snimci živih sajtova 1600×1000; kad se 
 
 ## POZICIONIRANJE
 - **Dvojezičan**, EN primaran + SR prekidač. Market-neutral (skinuto tvrdo „US").
-- Ponuda: **besplatan preview** (napravimo stranu sa imenom klijenta, plaća samo ako mu se svidi) → landing → website → AI add-on/retainer.
+- Ponuda (od 2026-12-21): **besplatna procena** → paket po Cenovniku V1 → 50% avans, ostatak pri objavi → održavanje.
 - Niše u hero-u: berbernice, saloni, čišćenje, auto-servisi.
-- Cene, dva pojasa (vezana za jezik). **EN (SAD, od 2026-12-05):** One-page $700 · Business website od $1.400 · Care plan $49/mes; booking/chatbot/custom po dogovoru. Minimum za SAD je $700 (njegova odluka). **SR:** od €400/€900/€250, održavanje od €30/mes. Cena se uvek dogovara pre nego što klijent odobri preview.
+- Cene: vidi `data/pricing.ts` i `Petkovic OPS/Cenovnik-V1-za-sajt.md`. SR od 400 € / 750 € / 2.000 €, US from $700 / $1,400 / $3,500; održavanje od 30 €/mes, US od $80/mo. Minimum: US $700, SR 400 €.
 
 ---
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { nav, ui, localePath } from "@/data/i18n";
-import { brand, previewContactPath } from "@/data/site";
+import { brand, estimateContactPath } from "@/data/site";
 
 export default function Footer() {
   const { locale } = useLocale();
@@ -30,7 +30,7 @@ export default function Footer() {
               {link[locale]}
             </Link>
           ))}
-          <Link href={localePath(previewContactPath, locale)} className="transition hover:text-white">
+          <Link href={localePath(estimateContactPath, locale)} className="transition hover:text-white">
             {strings.navCta}
           </Link>
 

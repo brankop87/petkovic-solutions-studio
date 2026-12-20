@@ -1,14 +1,14 @@
 import { ogSize, renderHomeCard } from "@/lib/og-home";
 
-export const alt = "Petkovic Solutions - see your new website before you pay a dollar";
+export const alt = "Petkovic Solutions - a website that brings in calls, at a price you know upfront";
 export const size = ogSize;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
   return renderHomeCard({
-    titleTop: "See your new website",
-    titleAccent: "before you pay a dollar.",
-    subtitle: ["Websites for barbershops, salons, cleaning and auto shops.", "Free preview first."],
-    tag: "No upfront payment",
+    titleTop: "A website that brings in calls,",
+    titleAccent: "at a price you know upfront.",
+    subtitle: ["Websites for barbershops, salons, cleaning and auto shops.", "Free estimate first."],
+    tag: "From $700",
   });
 }

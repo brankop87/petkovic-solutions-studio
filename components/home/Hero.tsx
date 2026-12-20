@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Locale, localePath } from "@/data/i18n";
-import { previewContactPath, sampleHost, siteContent } from "@/data/site";
+import { estimateContactPath, sampleHost, siteContent } from "@/data/site";
 import { featuredWork } from "@/data/projects";
 import Reveal from "@/components/motion/Reveal";
 
@@ -57,8 +57,8 @@ export function BrowserShot({
   );
 }
 
-// Kolaz izmisljenih primer-sajtova desno od naslova: pokazuje PONUDU (ovako izgleda tvoj
-// preview), a ne jedan rad. Pravi radovi su samo u sekciji ispod, da se nista ne ponavlja.
+// Kolaz izmisljenih primer-sajtova desno od naslova: pokazuje kakve sajtove pravimo
+// (primeri), a ne jedan rad. Pravi radovi su samo u sekciji ispod, da se nista ne ponavlja.
 // Primer-sajtovi zive na demo poddomenu; ovde su samo njihovi snimci.
 function SampleCollage({ locale }: { locale: Locale }) {
   const { hero, trades } = siteContent[locale];
@@ -159,7 +159,7 @@ export default function Hero({ locale }: { locale: Locale }) {
 
           <div className="mt-10 flex flex-wrap gap-3.5">
             <Link
-              href={localePath(previewContactPath, locale)}
+              href={localePath(estimateContactPath, locale)}
               className="rounded-lg bg-white px-7 py-4 text-base font-extrabold text-[#04211a] transition hover:bg-[#d1fae5]"
             >
               {hero.primaryCta}

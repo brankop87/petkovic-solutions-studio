@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ReactNode } from "react";
 import { localePath } from "@/data/i18n";
-import { previewContactPath } from "@/data/site";
+import { estimateContactPath } from "@/data/site";
 import {
   giveaway,
   giveawayPostUrl,
@@ -152,7 +152,7 @@ export default function GiveawayPage() {
               {cta.workLabel}
             </Link>
             <Link
-              href={localePath(previewContactPath, "sr")}
+              href={localePath(estimateContactPath, "sr")}
               className="inline-flex rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-[#06110d] transition hover:bg-[var(--accent-hover)]"
             >
               {cta.previewLabel}

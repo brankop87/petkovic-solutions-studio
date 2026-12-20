@@ -5,6 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import { CheckIcon } from "@/components/home/Hero";
 
 // Tamna sekcija; istaknuti (srednji) paket je beo i izdignut, da oko odmah padne na njega.
+// Ispod kartica: dodatne usluge (cipovi), pa sitna slova sta nije ukljuceno (Cenovnik V1).
 export default function Pricing({ locale }: { locale: Locale }) {
   const content = pricing[locale];
 
@@ -81,13 +82,26 @@ export default function Pricing({ locale }: { locale: Locale }) {
           })}
         </div>
 
-        <div className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[15.5px] text-[#bcd8cc]">
-          {content.addons.map((addon) => (
-            <span key={addon.label}>
-              <b className="text-white">{addon.label}</b> {addon.text}
-            </span>
+        <div className="mx-auto mt-12 max-w-[920px] rounded-[18px] border border-[rgba(167,243,208,0.18)] bg-white/[0.03] px-6 py-5 text-center">
+          <div className="text-[15.5px] font-bold text-white">{content.addonsLabel}</div>
+          <div className="mt-3 flex flex-wrap justify-center gap-2.5">
+            {content.addons.map((addon) => (
+              <span
+                key={addon}
+                className="rounded-full border border-[rgba(167,243,208,0.25)] px-3.5 py-1.5 text-[14.5px] font-semibold text-[#a7f3d0]"
+              >
+                {addon}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-6 grid max-w-[820px] gap-1.5 text-center text-[13.5px] leading-6 text-[#93b8aa]">
+          {content.notes.map((note) => (
+            <p key={note} className="m-0">
+              {note}
+            </p>
           ))}
-          <span className="text-[#93b8aa]">{content.currencyNote}</span>
         </div>
       </div>
     </section>

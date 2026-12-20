@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { nav, ui, localePath } from "@/data/i18n";
-import { previewContactPath } from "@/data/site";
+import { estimateContactPath } from "@/data/site";
 
 export default function Navbar() {
   const { locale } = useLocale();
@@ -63,7 +63,7 @@ export default function Navbar() {
           <LanguageSwitcher />
 
           <Link
-            href={localePath(previewContactPath, locale)}
+            href={localePath(estimateContactPath, locale)}
             className="rounded-full border border-[var(--line)] bg-white/[0.04] px-5 py-2 text-sm text-white transition hover:border-[var(--accent)] hover:bg-[rgba(24,160,106,0.12)] hover:text-[var(--accent-strong)]"
           >
             {strings.navCta}
@@ -105,7 +105,7 @@ export default function Navbar() {
               </div>
 
               <Link
-                href={localePath(previewContactPath, locale)}
+                href={localePath(estimateContactPath, locale)}
                 onClick={() => setMenuOpen(false)}
                 className="mt-4 block rounded-full border border-[var(--line)] bg-white/[0.04] px-5 py-3 text-center text-sm text-white transition hover:border-[var(--accent)] hover:bg-[rgba(24,160,106,0.12)]"
               >

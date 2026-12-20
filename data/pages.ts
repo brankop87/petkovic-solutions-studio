@@ -54,14 +54,6 @@ type PagesContent = {
     messagePlaceholder: string;
     submit: string;
   };
-  // ?tema=preview: dugmad "besplatan preview" na pocetnoj, u meniju i u footeru.
-  contactPreview: {
-    title: string;
-    lead: string;
-    helpsBody: string;
-    messagePlaceholder: string;
-    submit: string;
-  };
 };
 
 export const pages: Record<Locale, PagesContent> = {
@@ -81,7 +73,7 @@ export const pages: Record<Locale, PagesContent> = {
       bestFitLabel: "Best fit clients",
       bestFitBody:
         "Service businesses, local brands, and founder-led companies that know their current website is holding them back.",
-      cta: "Request a free website audit",
+      cta: "Get a free estimate",
     },
     services: {
       eyebrow: "Services",
@@ -101,28 +93,28 @@ export const pages: Record<Locale, PagesContent> = {
       eyebrow: "Work",
       title: "Real sites. Live right now.",
       intro:
-        "One site for a client, one of our own. Not mockups: open them and click around. More client work is on the way.",
+        "Sites we built for clients and for ourselves. Not mockups: open them and click around.",
     },
     contact: {
       eyebrow: "Contact",
-      title: "Start with a free website audit.",
-      lead: "Send your current website, landing page, or offer details. The goal is to identify the biggest credibility and conversion gaps before any build starts.",
+      title: "Get a free estimate.",
+      lead: "Tell us what your business does and what you need. We reply with the right package, an exact price and a timeline. No obligation.",
       directEmailLabel: "Direct email",
       helpsLabel: "What helps most",
       helpsBody:
-        "Your website link, your niche, what feels weak right now, and what kind of leads or clients you want more of.",
+        "What you do and where you are based, what the site needs (services, prices, gallery, booking), and a link to your Instagram, Google Maps or current site if you have one.",
       namePlaceholder: "Your name",
       emailPlaceholder: "Your email",
       messagePlaceholder:
-        "Tell us about your business, current site, and what you want to improve.",
+        "What does your business do, where are you based, and what should the site include?",
       sending: "Sending...",
-      submit: "Request audit",
+      submit: "Get my estimate",
       success: "Message sent successfully.",
       error: "Something went wrong. Please try again.",
       rateLimited: "Too many messages from this connection. Please try again in a few minutes.",
       bookLabel: "Book a call",
       bookBody:
-        "Pick a time that suits you and we go through your site together, live. Twenty minutes, no slides, no obligation.",
+        "Pick a time that suits you and we go through your business and what you need, live. Twenty minutes, no slides, no obligation.",
       bookCta: "See available times",
       bookNote: "Times are shown in your own timezone.",
     },
@@ -133,14 +125,6 @@ export const pages: Record<Locale, PagesContent> = {
         "What you do and where you are based, what the site needs most (services, prices, gallery, contact), and when you need it.",
       messagePlaceholder: "What does your business do, where are you based, and what should the site include?",
       submit: "Request a quote",
-    },
-    contactPreview: {
-      title: "Get your free website preview.",
-      lead: "Tell us about your business. We build a preview with your name on it and send you the link. You only pay if you love it.",
-      helpsBody:
-        "Your business name and city, what you offer, and where we can see photos: your Instagram, Google Maps or current website.",
-      messagePlaceholder: "Business name, city, services, and a link to your Instagram, Google Maps or website.",
-      submit: "Request my free preview",
     },
   },
 
@@ -160,7 +144,7 @@ export const pages: Record<Locale, PagesContent> = {
       bestFitLabel: "Kome najviše odgovara",
       bestFitBody:
         "Uslužni biznisi, lokalni brendovi i firme koje vodi osnivač, a znaju da ih trenutni sajt koči.",
-      cta: "Zatraži besplatan pregled sajta",
+      cta: "Zatraži besplatnu procenu",
     },
     services: {
       eyebrow: "Usluge",
@@ -180,28 +164,28 @@ export const pages: Record<Locale, PagesContent> = {
       eyebrow: "Radovi",
       title: "Pravi sajtovi. Uživo, sada.",
       intro:
-        "Jedan sajt za klijenta, jedan naš. Nisu makete: otvori ih i klikni okolo. Novi radovi za klijente su u izradi.",
+        "Sajtovi koje smo napravili za klijente i za sebe. Nisu makete: otvori ih i klikni okolo.",
     },
     contact: {
       eyebrow: "Kontakt",
-      title: "Počni od besplatnog pregleda sajta.",
-      lead: "Pošalji svoj trenutni sajt, landing stranicu ili detalje ponude. Cilj je da nađemo najveće propuste u poverenju i konverziji pre nego što izrada počne.",
+      title: "Zatraži besplatnu procenu.",
+      lead: "Napiši čime se baviš i šta ti treba. Javljamo se sa pravim paketom, tačnom cenom i rokom izrade. Bez obaveze.",
       directEmailLabel: "Direktan mejl",
       helpsLabel: "Šta najviše pomaže",
       helpsBody:
-        "Link sajta, tvoja niša, šta ti trenutno deluje slabo i kakve upite ili klijente želiš više.",
+        "Čime se baviš i u kom gradu, šta sajt treba da ima (usluge, cene, galerija, zakazivanje) i link ka Instagramu, Google mapi ili sadašnjem sajtu, ako ga imaš.",
       namePlaceholder: "Tvoje ime",
       emailPlaceholder: "Tvoj mejl",
       messagePlaceholder:
-        "Reci nam o svom biznisu, trenutnom sajtu i šta želiš da poboljšaš.",
+        "Čime se baviš, gde se nalaziš i šta želiš da bude na sajtu.",
       sending: "Šalje se...",
-      submit: "Zatraži pregled",
+      submit: "Zatraži procenu",
       success: "Poruka je uspešno poslata.",
       error: "Nešto nije u redu. Pokušaj ponovo.",
       rateLimited: "Previše poruka sa ove veze. Pokušaj ponovo za nekoliko minuta.",
       bookLabel: "Zakaži razgovor",
       bookBody:
-        "Izaberi termin koji ti odgovara i prođemo kroz tvoj sajt zajedno, uživo. Dvadeset minuta, bez prezentacije i bez obaveze.",
+        "Izaberi termin koji ti odgovara i prođemo zajedno kroz tvoj posao i šta ti treba. Dvadeset minuta, bez prezentacije i bez obaveze.",
       bookCta: "Pogledaj slobodne termine",
       bookNote: "Termini se prikazuju u tvojoj vremenskoj zoni.",
     },
@@ -212,14 +196,6 @@ export const pages: Record<Locale, PagesContent> = {
         "Čime se baviš i gde se nalaziš, šta sajt najviše treba da ima (usluge, cene, galerija, kontakt) i do kada ti treba.",
       messagePlaceholder: "Čime se baviš, gde se nalaziš i šta želiš da bude na sajtu.",
       submit: "Zatraži ponudu",
-    },
-    contactPreview: {
-      title: "Zatraži besplatan preview sajta.",
-      lead: "Napiši nam par reči o svom poslu. Napravimo preview sa tvojim imenom i pošaljemo ti link. Plaćaš samo ako ti se dopadne.",
-      helpsBody:
-        "Ime radnje i grad, šta nudiš i gde možemo da vidimo slike: tvoj Instagram, Google mapa ili postojeći sajt.",
-      messagePlaceholder: "Ime radnje, grad, usluge i link ka Instagramu, Google mapi ili sajtu.",
-      submit: "Zatraži besplatan preview",
     },
   },
 };

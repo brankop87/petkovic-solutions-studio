@@ -37,7 +37,7 @@ export const ui: Record<
   { navCta: string; openMenu: string; switchLabel: string; switchAria: string; footerTagline: string }
 > = {
   en: {
-    navCta: "Get a free preview",
+    navCta: "Free estimate",
     openMenu: "Open menu",
     switchLabel: "SR",
     switchAria: "Prebaci na srpski",
@@ -45,7 +45,7 @@ export const ui: Record<
       "Websites and landing pages for service businesses that need a more credible online presence.",
   },
   sr: {
-    navCta: "Besplatan preview",
+    navCta: "Besplatna procena",
     openMenu: "Otvori meni",
     switchLabel: "EN",
     switchAria: "Switch to English",
