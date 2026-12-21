@@ -23,7 +23,7 @@ Izvor: `Petkovic OPS/Cenovnik-V1-za-sajt.md` (isti brojevi kao OPS `/ponude/opci
 - **Ponuda:** uklonjeno obećanje „besplatan preview, plaćaš samo ako ti se dopadne“. Uslovi su 50% avans, ostatak pri objavi. Sva dugmad: „Zatraži besplatnu procenu“ / „Get a free estimate“ → `/kontakt` (`estimateContactPath`). Stari linkovi `?tema=preview` padaju na istu verziju.
 - **Usklađeno:** hero, ProofStrip, Kako radimo, FAQ (cena, plaćanje, rok, šta nije uključeno), CTA, meni, footer, kontakt (umesto starog audita), O nama, uvod na Radovima, chat (budžeti = paketi), OG slike za deljenje.
 
-**Status: na grani `cenovnik-v1`, čeka Brankovo odobrenje.**
+**Status: ✅ UŽIVO (Branko odobrio 2026-12-21, main 2b18e73). Tekst kartica je doslovno iz cenovnika, sa „vi“ na SR; ostatak sajta je na „ti“.**
 
 ## 2026-12-19 — Novi izgled početne
 
