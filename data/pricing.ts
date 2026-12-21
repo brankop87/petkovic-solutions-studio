@@ -5,6 +5,7 @@ import { Locale } from "@/data/i18n";
 // Starter / Business / Premium: srednji (Business) je istaknut, Premium je projekat po meri ("od").
 // Ne obecavati besplatan domen ni hosting. Na sajtu od mesecnih iznosa ide samo odrzavanje
 // (AI i SMS mesecno jos nisu potvrdjeni). US: nikad ispod $700. SR: nikad ispod 400 €.
+// Tekst kartica je doslovno iz cenovnika (Branko 2026-12-21: "ispostuj ovo za sada"), ukljucujuci "vi" na SR.
 export type PricingTier = {
   name: string;
   price: string;
@@ -40,9 +41,9 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Starter",
         price: "from $700",
-        note: "One-time · 5 business days",
+        note: "Delivery: 5 business days",
         tagline: "For small businesses that need a professional online presence.",
-        gift: "Bonus: basic Google Business Profile setup",
+        gift: "Bonus: basic Google Business Profile setup (or help creating one)",
         features: [
           "One focused page",
           "Your services and business, clearly presented",
@@ -58,7 +59,7 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Business",
         price: "from $1,400",
-        note: "One-time · 7–10 business days",
+        note: "Delivery: 7–10 business days",
         tagline: "For companies that want a complete presentation and room for all their services.",
         features: [
           "Up to 5–6 pages",
@@ -78,7 +79,7 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Premium",
         price: "from $3,500",
-        note: "Custom project · timeline based on scope",
+        note: "Delivery: based on project scope",
         tagline: "A complete digital solution built around the way your business works.",
         features: [
           "Custom structure and design",
@@ -93,11 +94,11 @@ export const pricing: Record<Locale, PricingContent> = {
         ],
       },
     ],
-    addonsLabel: "Need something more? Every project can be extended.",
+    addonsLabel: "Need something more? Every project can be extended with extra features.",
     addons: ["Care plans from $80/mo", "AI automation from $599", "Custom projects: individual quote"],
     notes: [
       "Domain, hosting and copywriting are not included in Starter and Business and are charged separately.",
-      "Prices in USD. All prices are one-time unless stated otherwise. Delivery time starts once we receive the required materials and the project is confirmed.",
+      "All prices are one-time unless stated otherwise. Delivery time starts once we receive the required materials and the project is confirmed.",
     ],
     cta: { label: "Get a free estimate", href: "/kontakt" },
   },
@@ -106,14 +107,14 @@ export const pricing: Record<Locale, PricingContent> = {
     eyebrow: "Cene",
     title: "Jasne cene. Bez neprijatnih iznenađenja.",
     description:
-      "Od jednostavne prezentacije do kompletnog digitalnog rešenja. Izaberi nivo koji odgovara tvom poslu.",
+      "Od jednostavne prezentacije do kompletnog digitalnog rešenja. Izaberite nivo koji odgovara vašem poslovanju.",
     tiers: [
       {
         name: "Starter",
         price: "od 400 €",
-        note: "Jednokratno · 5 radnih dana",
+        note: "Rok izrade: 5 radnih dana",
         tagline: "Za male biznise kojima treba profesionalno prisustvo na internetu.",
-        gift: "Bonus: osnovno podešavanje Google Business profila",
+        gift: "Bonus: osnovno podešavanje Google Business profila (ili pomoć oko otvaranja)",
         features: [
           "Jedna fokusirana stranica",
           "Predstavljanje usluga i poslovanja",
@@ -129,8 +130,8 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Business",
         price: "od 750 €",
-        note: "Jednokratno · 7–10 radnih dana",
-        tagline: "Za firme koje žele kompletnu prezentaciju i više prostora za svoje usluge.",
+        note: "Rok izrade: 7–10 radnih dana",
+        tagline: "Za kompanije koje žele kompletnu prezentaciju i više prostora za svoje usluge.",
         features: [
           "Do 5–6 stranica",
           "Profesionalni dizajn",
@@ -149,8 +150,8 @@ export const pricing: Record<Locale, PricingContent> = {
       {
         name: "Premium",
         price: "od 2.000 €",
-        note: "Projekat po meri · rok prema obimu",
-        tagline: "Kompletno digitalno rešenje, prilagođeno načinu na koji tvoj biznis posluje.",
+        note: "Rok izrade: prema obimu projekta",
+        tagline: "Kompletno digitalno rešenje, prilagođeno načinu na koji vaš biznis posluje.",
         features: [
           "Struktura i dizajn po meri",
           "Kompletno pisanje sadržaja",
@@ -164,7 +165,7 @@ export const pricing: Record<Locale, PricingContent> = {
         ],
       },
     ],
-    addonsLabel: "Treba ti nešto više? Svaki projekat može da se proširi.",
+    addonsLabel: "Potrebno vam je nešto više? Svaki projekat možemo proširiti dodatnim funkcionalnostima.",
     addons: ["Održavanje od 30 €/mes", "AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
     notes: [
       "Domen, hosting i pisanje tekstova nisu uključeni u Starter i Business i naplaćuju se posebno.",
