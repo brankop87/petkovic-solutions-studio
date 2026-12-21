@@ -113,7 +113,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         },
         {
           q: "Can I change things later?",
-          a: "Yes. Hosting, security, backups and small updates are covered by a care plan from $80/mo, so you never have to touch code.",
+          a: "Yes. Hosting, security, backups and small updates are covered by a care plan from $100/mo, so you never have to touch code.",
         },
       ],
     },
@@ -201,7 +201,7 @@ export const siteContent: Record<Locale, SiteContent> = {
         },
         {
           q: "Mogu li kasnije nešto da menjam?",
-          a: "Možeš. Hosting, bezbednost, rezervne kopije i sitne izmene pokriva održavanje, od 30 € mesečno, pa nikad ne moraš da diraš kod.",
+          a: "Možeš. Hosting, bezbednost, rezervne kopije i sitne izmene pokriva održavanje, od 25 € mesečno, pa nikad ne moraš da diraš kod.",
         },
       ],
     },

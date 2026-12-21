@@ -95,7 +95,7 @@ export const pricing: Record<Locale, PricingContent> = {
       },
     ],
     addonsLabel: "Need something more? Every project can be extended with extra features.",
-    addons: ["Care plans from $80/mo", "AI automation from $599", "Custom projects: individual quote"],
+    addons: ["Care plans from $100/mo", "AI automation from $599", "Custom projects: individual quote"],
     notes: [
       "Domain, hosting and copywriting are not included in Starter and Business and are charged separately.",
       "All prices are one-time unless stated otherwise. Delivery time starts once we receive the required materials and the project is confirmed.",
@@ -166,7 +166,7 @@ export const pricing: Record<Locale, PricingContent> = {
       },
     ],
     addonsLabel: "Potrebno vam je nešto više? Svaki projekat možemo proširiti dodatnim funkcionalnostima.",
-    addons: ["Održavanje od 30 €/mes", "AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
+    addons: ["Održavanje od 25 €/mes", "AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
     notes: [
       "Domen, hosting i pisanje tekstova nisu uključeni u Starter i Business i naplaćuju se posebno.",
       "Sve cene su jednokratne, osim kada je drugačije naznačeno. Rok izrade počinje nakon dostavljanja potrebnih materijala i potvrde projekta.",

@@ -18,7 +18,7 @@ Izvor: `Petkovic OPS/Cenovnik-V1-za-sajt.md` (isti brojevi kao OPS `/ponude/opci
   - SR: od 400 € (bonus: osnovno podešavanje Google Business profila) / od 750 € / od 2.000 €.
   - US: from $700 / from $1,400 / from $3,500.
   - Rok: 5 radnih dana / 7–10 radnih dana / prema obimu. Rok počinje kad stigne materijal i kad je projekat potvrđen.
-- **Ispod kartica:** održavanje od 30 €/mes (US od $80/mo), AI automatizacija od 250 € / $599, posebni projekti. AI i SMS mesečni iznosi NE idu na sajt dok nisu potvrđeni.
+- **Ispod kartica:** održavanje od 25 €/mes (US od $100/mo; dva paketa, od 25 € i 50 €), AI automatizacija od 250 € / $599, posebni projekti. AI i SMS mesečni iznosi NE idu na sajt dok nisu potvrđeni.
 - **Sitna slova:** domen, hosting i pisanje tekstova nisu uključeni u Starter i Business. Ne obećavamo besplatan domen ni hosting.
 - **Ponuda:** uklonjeno obećanje „besplatan preview, plaćaš samo ako ti se dopadne“. Uslovi su 50% avans, ostatak pri objavi. Sva dugmad: „Zatraži besplatnu procenu“ / „Get a free estimate“ → `/kontakt` (`estimateContactPath`). Stari linkovi `?tema=preview` padaju na istu verziju.
 - **Usklađeno:** hero, ProofStrip, Kako radimo, FAQ (cena, plaćanje, rok, šta nije uključeno), CTA, meni, footer, kontakt (umesto starog audita), O nama, uvod na Radovima, chat (budžeti = paketi), OG slike za deljenje.
