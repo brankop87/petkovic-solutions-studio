@@ -5,7 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import { CheckIcon } from "@/components/home/Hero";
 
 // Tamna sekcija; istaknuti (srednji) paket je beo i izdignut, da oko odmah padne na njega.
-// Ispod kartica: dodatne usluge (cipovi), pa sitna slova sta nije ukljuceno (Cenovnik V1).
+// Ispod: dve manje kartice za mesecno odrzavanje, dodatne usluge (cipovi), pa sitna slova sta nije ukljuceno (Cenovnik V1).
 export default function Pricing({ locale }: { locale: Locale }) {
   const content = pricing[locale];
 
@@ -80,6 +80,33 @@ export default function Pricing({ locale }: { locale: Locale }) {
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="mx-auto mt-16 max-w-[920px]">
+          <h3 className="m-0 text-center text-[clamp(1.35rem,2.4vw,1.7rem)] font-extrabold tracking-[-0.02em] text-white">
+            {content.careTitle}
+          </h3>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {content.care.map((plan) => (
+              <div key={plan.name} className="rounded-[18px] border border-[rgba(167,243,208,0.18)] bg-white/[0.03] p-6 text-white">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <div className="text-[15px] font-bold">{plan.name}</div>
+                  <div className="text-[1.6rem] font-extrabold leading-none tracking-[-0.02em]">{plan.price}</div>
+                </div>
+                <p className="mt-3 text-[15px] leading-6 text-[#bfd9ce]">{plan.tagline}</p>
+                <ul className="mt-4 grid gap-2.5">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-[14.5px] leading-6 text-white/90">
+                      <span className="mt-1 shrink-0">
+                        <CheckIcon color="#6ee7b7" />
+                      </span>
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mx-auto mt-12 max-w-[920px] rounded-[18px] border border-[rgba(167,243,208,0.18)] bg-white/[0.03] px-6 py-5 text-center">

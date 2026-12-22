@@ -18,12 +18,17 @@ export type PricingTier = {
   badge?: string;
 };
 
+// Mesecno odrzavanje: dve manje kartice ispod tri glavna paketa (sadrzaj iz cenovnika, odeljak 4).
+export type CarePlan = { name: string; price: string; tagline: string; features: string[] };
+
 type PricingContent = {
   eyebrow: string;
   title: string;
   description: string;
   tiers: PricingTier[];
-  // Ispod kartica: dodatne i mesecne usluge, kratko.
+  careTitle: string;
+  care: CarePlan[];
+  // Ispod kartica: dodatne usluge, kratko.
   addonsLabel: string;
   addons: string[];
   // Sitna slova na dnu: sta nije ukljuceno + jednokratne cene / rok.
@@ -94,8 +99,34 @@ export const pricing: Record<Locale, PricingContent> = {
         ],
       },
     ],
+    careTitle: "Monthly care, once your site is live",
+    care: [
+      {
+        name: "Care Plan Basic",
+        price: "$100/mo",
+        tagline: "Your site stays online, secure and working.",
+        features: [
+          "Hosting, SSL certificate, security updates and backups",
+          "Checks that the site and contact form work",
+          "Up to 2 small edits a month (text, photo, price, opening hours)",
+        ],
+      },
+      {
+        name: "Care Plan Plus",
+        price: "$199/mo",
+        tagline: "Your site and Google profile kept fresh, without you having to think about it.",
+        features: [
+          "Hosting, SSL certificate, security updates and backups",
+          "Checks that the site and contact form work",
+          "Up to 1 hour of edits a month",
+          "Google profile: 1 post a month, new photos and correct opening hours",
+          "Short monthly report: visits and enquiries",
+          "Priority for your edits",
+        ],
+      },
+    ],
     addonsLabel: "Need something more? Every project can be extended with extra features.",
-    addons: ["Care plans from $100/mo", "AI automation from $599", "Custom projects: individual quote"],
+    addons: ["AI automation from $599", "Custom projects: individual quote"],
     notes: [
       "Domain, hosting and copywriting are not included in Starter and Business and are charged separately.",
       "All prices are one-time unless stated otherwise. Delivery time starts once we receive the required materials and the project is confirmed.",
@@ -165,8 +196,34 @@ export const pricing: Record<Locale, PricingContent> = {
         ],
       },
     ],
+    careTitle: "Mesečno održavanje, kad sajt bude objavljen",
+    care: [
+      {
+        name: "Održavanje Osnovno",
+        price: "25 €/mes",
+        tagline: "Sajt radi, bezbedan je i uvek online.",
+        features: [
+          "Hosting, SSL sertifikat, bezbednosna ažuriranja i rezervne kopije",
+          "Provera da sajt i kontakt forma rade",
+          "Do 2 sitne izmene mesečno (tekst, slika, cena, radno vreme)",
+        ],
+      },
+      {
+        name: "Održavanje Plus",
+        price: "50 €/mes",
+        tagline: "Sajt i Google profil se redovno osvežavaju, vi se ne bavite time.",
+        features: [
+          "Hosting, SSL sertifikat, bezbednosna ažuriranja i rezervne kopije",
+          "Provera da sajt i kontakt forma rade",
+          "Do 1 sat izmena mesečno",
+          "Google profil: 1 objava mesečno, nove slike i tačno radno vreme",
+          "Kratak mesečni izveštaj: posete i upiti",
+          "Prednost pri izmenama",
+        ],
+      },
+    ],
     addonsLabel: "Potrebno vam je nešto više? Svaki projekat možemo proširiti dodatnim funkcionalnostima.",
-    addons: ["Održavanje od 25 €/mes", "AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
+    addons: ["AI automatizacija od 250 €", "Posebni projekti: individualna ponuda"],
     notes: [
       "Domen, hosting i pisanje tekstova nisu uključeni u Starter i Business i naplaćuju se posebno.",
       "Sve cene su jednokratne, osim kada je drugačije naznačeno. Rok izrade počinje nakon dostavljanja potrebnih materijala i potvrde projekta.",

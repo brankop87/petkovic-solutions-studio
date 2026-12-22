@@ -106,7 +106,7 @@ Slike: `public/images/projects/*.jpg`, snimci živih sajtova 1600×1000; kad se 
 - **Dvojezičan**, EN primaran + SR prekidač. Market-neutral (skinuto tvrdo „US").
 - Ponuda (od 2026-12-21): **besplatna procena** → paket po Cenovniku V1 → 50% avans, ostatak pri objavi → održavanje.
 - Niše u hero-u: berbernice, saloni, čišćenje, auto-servisi.
-- Cene: vidi `data/pricing.ts` i `Petkovic OPS/Cenovnik-V1-za-sajt.md`. SR od 400 € / 750 € / 2.000 €, US from $700 / $1,400 / $3,500; održavanje od 25 €/mes, US od $100/mo. Minimum: US $700, SR 400 €.
+- Cene: vidi `data/pricing.ts` i `Petkovic OPS/Cenovnik-V1-za-sajt.md`. SR od 400 € / 750 € / 2.000 €, US from $700 / $1,400 / $3,500; održavanje u dva paketa: Osnovno 25 €/mes / $100/mo i Plus 50 €/mes / $199/mo (US nikad ispod $100). Minimum: US $700, SR 400 €.
 
 ---
 

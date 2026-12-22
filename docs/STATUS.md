@@ -10,6 +10,10 @@
 
 ---
 
+## 2026-12-22 — Održavanje u dva paketa
+
+Ispod tri glavna paketa su dve manje kartice: **Osnovno** 25 €/mes / $100/mo i **Plus** 50 €/mes / $199/mo. Sadržaj je iz `Cenovnik-V1-za-sajt.md` (odeljak 4), isti kao u OPS-u. Red „Održavanje od…“ je izbačen iz dodataka ispod kartica. Branko odobrio objavu 2026-12-22.
+
 ## 2026-12-21 — Cenovnik V1 i besplatna procena umesto preview-a
 
 Izvor: `Petkovic OPS/Cenovnik-V1-za-sajt.md` (isti brojevi kao OPS `/ponude/opcije`). Cene se ne menjaju narednih 10–15 prodajnih razgovora.
