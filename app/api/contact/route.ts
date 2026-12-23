@@ -102,7 +102,9 @@ export async function POST(req: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
 
-    await resend.emails.send({
+    // Resend ne baca izuzetak kad odbije mejl, nego vraca `error`. Bez ove
+    // provere posetilac vidi "poslato", a poruka nikad ne stigne.
+    const { data, error } = await resend.emails.send({
       from: process.env.MAIL_FROM!,
       to: process.env.MAIL_TO!,
       replyTo: email.trim(),
@@ -114,6 +116,12 @@ export async function POST(req: Request) {
         <p><strong>Message:</strong><br/>${safeMessage}</p>
       `,
     });
+
+    if (error || !data?.id) {
+      // Bez podataka posetioca u logu, samo razlog odbijanja.
+      console.error("Contact form: Resend rejected the email:", error?.name, error?.message);
+      return json({ error: "Message could not be sent." }, 502);
+    }
 
     return json({ success: true }, 200);
   } catch (err) {

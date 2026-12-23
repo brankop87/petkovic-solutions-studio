@@ -45,7 +45,7 @@ export const chatbot: Record<Locale, ChatbotContent> = {
     emailPlaceholder: "Your email",
     sending: "Sending…",
     send: "Send →",
-    error: "Something went wrong. Please try again.",
+    error: "Your message was not sent. Please try again or write to info@petkovicsolutions.com.",
     thanks: "Thanks",
     thanksBody:
       "We got your message and we'll be in touch soon. Looking forward to working with you!",
@@ -75,7 +75,7 @@ export const chatbot: Record<Locale, ChatbotContent> = {
     emailPlaceholder: "Tvoj mejl",
     sending: "Šalje se…",
     send: "Pošalji →",
-    error: "Nešto nije u redu. Pokušaj ponovo.",
+    error: "Poruka nije poslata. Pokušaj ponovo ili piši na info@petkovicsolutions.com.",
     thanks: "Hvala",
     thanksBody:
       "Primili smo tvoju poruku i javljamo se uskoro. Radujemo se saradnji!",

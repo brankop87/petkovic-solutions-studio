@@ -110,7 +110,7 @@ export const pages: Record<Locale, PagesContent> = {
       sending: "Sending...",
       submit: "Get my estimate",
       success: "Message sent successfully.",
-      error: "Something went wrong. Please try again.",
+      error: "Your message was not sent. Please try again or write to info@petkovicsolutions.com.",
       rateLimited: "Too many messages from this connection. Please try again in a few minutes.",
       bookLabel: "Book a call",
       bookBody:
@@ -181,7 +181,7 @@ export const pages: Record<Locale, PagesContent> = {
       sending: "Šalje se...",
       submit: "Zatraži procenu",
       success: "Poruka je uspešno poslata.",
-      error: "Nešto nije u redu. Pokušaj ponovo.",
+      error: "Poruka nije poslata. Pokušaj ponovo ili piši na info@petkovicsolutions.com.",
       rateLimited: "Previše poruka sa ove veze. Pokušaj ponovo za nekoliko minuta.",
       bookLabel: "Zakaži razgovor",
       bookBody:

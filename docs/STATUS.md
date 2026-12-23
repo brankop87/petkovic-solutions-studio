@@ -10,6 +10,15 @@
 
 ---
 
+## 2026-12-23 — Kontakt forma više ne laže „poslato“
+
+Resend ne baca izuzetak kad odbije mejl, nego vraća `error`, a `/api/contact` to nije proveravao: posetilac je video „poslato“ i kad poruka nije otišla. Važilo je i za čet (isti API).
+
+- `/api/contact`: ako Resend vrati `error` ili nema `id` → **502** i razlog u logu (bez podataka posetioca).
+- Poruka za grešku (forma i čet, EN/SR) sada daje i `info@petkovicsolutions.com`.
+- Testirano lokalno sa lažnim Resend-om (`RESEND_BASE_URL`): odbijeno → 502 i tekst greške, prazan odgovor → 502, prihvaćeno → „poslato“.
+- Ne pokriva: mejl koji Resend primi, a završi u spamu.
+
 ## 2026-12-22 — Održavanje u dva paketa
 
 Ispod tri glavna paketa su dve manje kartice: **Osnovno** 25 €/mes / $100/mo i **Plus** 50 €/mes / $199/mo. Sadržaj je iz `Cenovnik-V1-za-sajt.md` (odeljak 4), isti kao u OPS-u. Red „Održavanje od…“ je izbačen iz dodataka ispod kartica. Branko odobrio objavu 2026-12-22.
