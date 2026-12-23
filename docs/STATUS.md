@@ -4,7 +4,7 @@
 
 > **Vidi i [SAJT_CHECKLIST.md](SAJT_CHECKLIST.md)** — bezbednosne ispravke od 2026-09-20 i pravila da se ne ponove.
 
-**Poslednje ažuriranje:** 2026-12-21
+**Poslednje ažuriranje:** 2026-12-23
 **Aktivna grana:** `main` (Faze 4 i 5 merge-ovane i deployovane)
 **Živi sajt (`main` → petkovicsolutions.com):** ✅ **UŽIVO** — redizajn (dvojezično EN/SR, pricing, Playfair) + bezbednosne ispravke + `/sr` SEO (Faza 4) + scroll animacije (Faza 5). Potvrđeno na produkciji.
 
@@ -13,6 +13,17 @@
 ## 2026-12-22 — Održavanje u dva paketa
 
 Ispod tri glavna paketa su dve manje kartice: **Osnovno** 25 €/mes / $100/mo i **Plus** 50 €/mes / $199/mo. Sadržaj je iz `Cenovnik-V1-za-sajt.md` (odeljak 4), isti kao u OPS-u. Red „Održavanje od…“ je izbačen iz dodataka ispod kartica. Branko odobrio objavu 2026-12-22.
+
+## 2026-12-23 — Bezbednosne zakrpe paketa
+
+`npm audit` je našao 11 ranjivosti (2 kritične). Najvažnija je u Next.js 15.5.27; za naš sajt praktično nije bila iskoristiva (nemamo SVG preko Image Optimization, ni Server Actions), ali se zakrpe uvek stavljaju.
+
+- `next` 15.5.27 → **15.5.31** (ista verzija 15, samo zakrpe).
+- `postcss` 8.4.47 → **8.5.35**, i preko `overrides` u package.json Next koristi isti (inače bi njegov stari postcss ostao).
+- `eslint` 9.12 → 9.39.5 (samo za razvoj). Ostalo (cross-spawn, glob, semver…) preko `npm audit fix`.
+- Rezultat: **0 ranjivosti**. Build, sve strane, slike, OG slike, kontakt API i bezbednosni headeri provereni lokalno.
+- Namerno NIJE rađeno: Next 16, React 19, Tailwind 4, framer-motion 15. To su velike verzije koje traže prepravke; Next 15 i dalje dobija zakrpe. Planirati zasebno.
+- Napomena: `npm audit` na ovom računaru radi samo sa `NODE_OPTIONS="--no-use-system-ca"`.
 
 ## 2026-12-21 — Cenovnik V1 i besplatna procena umesto preview-a
 
